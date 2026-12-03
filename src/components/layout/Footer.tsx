@@ -1,13 +1,8 @@
 import Link from "next/link";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { nav, REGISTRATION_LINE, SHOW_REGISTRATIONS, site, socials } from "@/data/site";
+import { nav, REGISTRATION_LINE, SHOW_REGISTRATIONS, site } from "@/data/site";
 import { services } from "@/data/services";
-import type { LucideIcon } from "lucide-react";
-
-const socialIcons: Record<string, LucideIcon> = {
-  whatsapp: MessageCircle,
-};
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -21,7 +16,7 @@ export function Footer() {
   return (
     <footer className="pylon-texture relative bg-ink-900 text-white">
       <div className="h-1 bg-safety-500" />
-      <div className="container-page py-14 pb-24 lg:py-16 md:pb-16">
+      <div className="container-page py-14 lg:py-16">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo onDark />
@@ -127,11 +122,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-safety-400" aria-hidden />
-                <span>
-                  Mon–Fri 09:00–16:30
-                  <br />
-                  Closed weekends &amp; public holidays
-                </span>
+                <span>Mon–Sun 09:00–16:30</span>
               </li>
             </ul>
           </div>
@@ -156,38 +147,17 @@ export function Footer() {
                   Terms &amp; Conditions
                 </Link>
               </li>
-              <li aria-hidden className="text-white/25">
-                |
-              </li>
-              <li>
-                <a href="/sitemap.xml" className="transition-colors hover:text-white">
-                  Sitemap
-                </a>
-              </li>
             </ul>
-            <div className="flex items-center gap-4">
-              <p>{site.websiteBy}</p>
-              {socials.length > 0 ? (
-                <ul className="flex items-center gap-3">
-                  {socials.map((social) => {
-                    const Icon = socialIcons[social.icon] ?? MessageCircle;
-                    return (
-                      <li key={social.label}>
-                        <a
-                          href={social.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={social.label}
-                          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-safety-500 hover:text-safety-400"
-                        >
-                          <Icon className="h-4 w-4" aria-hidden />
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-              ) : null}
-            </div>
+            <p>
+              <a
+                href={site.websiteByHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-white/70 transition-colors hover:text-white"
+              >
+                {site.websiteBy}
+              </a>
+            </p>
           </div>
         </div>
       </div>

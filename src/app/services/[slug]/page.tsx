@@ -179,7 +179,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                   </a>
                 </div>
                 <p className="mt-5 border-t border-white/10 pt-4 text-xs text-white/45">
-                  {site.hoursSummary} · Closed weekends and public holidays
+                  {site.hoursSummary} · Open every day
                 </p>
               </div>
             </div>

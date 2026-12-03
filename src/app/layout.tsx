@@ -4,7 +4,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { QuoteProvider } from "@/components/quote/QuoteProvider";
 import { site } from "@/data/site";
@@ -113,7 +112,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main id="main">{children}</main>
           <Footer />
-          <MobileActionBar />
           <WhatsAppFab />
         </QuoteProvider>
         <Analytics />

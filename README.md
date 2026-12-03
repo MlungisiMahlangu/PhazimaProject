@@ -9,7 +9,7 @@ testimonials.
 
 - **Business:** 082 549 7550 · phazimaelectpro@vodamail.co.za
 - **Address:** 25D Outeniqua Avenue, Modder East, Springs, 1560
-- **Hours:** Mon–Fri 09:00–16:30 (closed weekends and public holidays)
+- **Hours:** Mon–Sun 09:00–16:30
 
 ## Stack
 
@@ -86,7 +86,7 @@ Most copy lives in typed data files, not in JSX.
 
 | File                        | What it controls                                                  |
 | --------------------------- | ----------------------------------------------------------------- |
-| `src/data/site.ts`          | Phone, WhatsApp, email, address, hours, nav, map, socials         |
+| `src/data/site.ts`          | Phone, WhatsApp, email, address, hours, nav, map, credit          |
 | `src/data/services.ts`      | The ten services, summaries, inclusions, applications and FAQs    |
 | `src/data/company.ts`       | Sector list, process steps and differentiators                    |
 | `src/data/projects.ts`      | Gallery projects, categories, captions and featured selections    |
@@ -97,8 +97,7 @@ In `src/data/site.ts`:
 
 - `SHOW_REGISTRATIONS` / `REGISTRATION_LINE` gate the single ECB/ECA credit line.
 - `mission` and `vision` render only when given copy — they are intentionally blank.
-- `socials` only accepts real profile URLs. WhatsApp is live; Facebook and Instagram are
-  commented placeholders until the client supplies URLs.
+- `websiteBy` / `websiteByHref` drive the footer credit link (WEB-IN).
 - `ABOUT_IMAGE` points at the home About-band photo. Swap its `id` for a real team photo
   once one is available; the current photo is the only AI-generated image on the site.
 - Registration and VAT numbers, fax and founding year are deliberately not displayed.

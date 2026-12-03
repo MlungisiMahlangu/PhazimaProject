@@ -129,11 +129,7 @@ export default async function ContactPage({
                       <dt className="text-xs font-semibold tracking-[0.12em] text-white/40 uppercase">
                         Business hours
                       </dt>
-                      <dd className="mt-1 text-white/75">
-                        Mon–Fri 09:00–16:30
-                        <br />
-                        Closed weekends &amp; public holidays
-                      </dd>
+                      <dd className="mt-1 text-white/75">Mon–Sun 09:00–16:30</dd>
                     </div>
                   </div>
                 </dl>

@@ -226,10 +226,6 @@
     color: var(--color-ink-500);
   }
 
-  .safe-bottom {
-    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-  }
-
   .accordion-content[data-state="open"] {
     animation: accordion-down 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }

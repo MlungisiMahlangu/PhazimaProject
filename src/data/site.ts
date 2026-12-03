@@ -44,11 +44,7 @@ export const site = {
     full: "25D Outeniqua Avenue, Modder East, Springs, 1560, Gauteng, South Africa",
     short: "Springs, Gauteng",
   },
-  hours: [
-    { days: "Monday – Friday", hours: "09:00 – 16:30" },
-    { days: "Saturday, Sunday & public holidays", hours: "Closed" },
-  ],
-  hoursSummary: "Mon–Fri, 09:00–16:30",
+  hoursSummary: "Mon–Sun, 09:00–16:30",
   serviceArea:
     "Based in Springs, serving the East Rand and greater Gauteng. Larger projects considered further afield.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://phazima.co.za",
@@ -57,7 +53,8 @@ export const site = {
   mapDirections:
     "https://www.google.com/maps/dir/?api=1&destination=25D+Outeniqua+Avenue%2C+Modder+East%2C+Springs%2C+1560",
   quoteServiceParam: "service",
-  websiteBy: "Website by your studio",
+  websiteBy: "Website made by WEB-IN",
+  websiteByHref: "https://www.web-in.co.za",
 } as const;
 
 /** Client notes: domestic electrical work is discontinued. Do not advertise it. */
@@ -83,16 +80,6 @@ export const ABOUT_IMAGE = {
   id: "about-electrician-control-panel",
   alt: "Electrician servicing an industrial control panel in a plant.",
 } as const;
-
-/**
- * Social profiles. Only real URLs belong here — never use "#".
- * Add Facebook/Instagram entries when the client supplies the URLs.
- */
-export const socials = [
-  { label: "WhatsApp", href: site.whatsapp.href, icon: "whatsapp" as const },
-  // { label: "Facebook", href: "https://www.facebook.com/...", icon: "facebook" as const },
-  // { label: "Instagram", href: "https://www.instagram.com/...", icon: "instagram" as const },
-];
 
 export type NavItem = { label: string; href: string; children?: NavItem[] };
 
