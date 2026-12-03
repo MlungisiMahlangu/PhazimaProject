@@ -13,7 +13,6 @@ export function localBusinessJsonLd() {
     email: site.email,
     description:
       "Industrial and commercial electrical contractor in Springs, Gauteng. Installations, switchboard refurbishment, standby power, backup systems, solar, certification, load testing, LV jointing, overhead lines and underground cabling.",
-    foundingDate: "2005",
     priceRange: "Quote on request",
     currenciesAccepted: "ZAR",
     address: {

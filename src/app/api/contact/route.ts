@@ -78,7 +78,7 @@ export async function POST(request: Request) {
   ];
 
   const html = `
-    <div style="font-family:Arial,sans-serif;color:#0b1220;line-height:1.6;max-width:640px">
+    <div style="font-family:Arial,sans-serif;color:#0a1b3d;line-height:1.6;max-width:640px">
       <h1 style="font-size:20px;margin:0 0 4px">New website enquiry</h1>
       <p style="color:#5b6a83;margin:0 0 20px">Received ${new Date().toLocaleString("en-ZA", { timeZone: "Africa/Johannesburg" })} (SAST)</p>
       <table style="border-collapse:collapse;width:100%">

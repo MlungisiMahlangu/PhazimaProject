@@ -86,7 +86,7 @@ export default function ServicesPage() {
         <div className="container-page grid gap-8 md:grid-cols-3">
           {standards.map(({ icon: Icon, title, description }) => (
             <div key={title} className="border-t border-mist-200 pt-6">
-              <Icon className="h-6 w-6 text-brand-600" aria-hidden />
+              <Icon className="h-6 w-6 text-safety-700" aria-hidden />
               <h3 className="mt-4 font-display text-lg font-semibold text-ink-900">
                 {title}
               </h3>

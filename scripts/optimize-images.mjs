@@ -2,13 +2,20 @@ import sharp from "sharp";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const sourceDir = path.resolve("_source/picss");
+const defaultSourceDir = path.resolve("_source/picss");
 const outDir = path.resolve("public/images");
 const iconsDir = path.resolve("public/icons");
 await fs.mkdir(outDir, { recursive: true });
 await fs.mkdir(iconsDir, { recursive: true });
 
 const map = [
+  {
+    dir: "_source/picss2/pics2",
+    file: "Electrician Servicing Industrial Control Panel.png",
+    slug: "about-electrician-control-panel",
+    maxWidth: 1800,
+    quality: 82,
+  },
   {
     file: "Sunset Substation with Dark Sky Space.png",
     slug: "substation-sunset-hero",
@@ -148,6 +155,7 @@ const map = [
 const manifest = {};
 
 for (const item of map) {
+  const sourceDir = item.dir ? path.resolve(item.dir) : defaultSourceDir;
   const input = path.join(sourceDir, item.file);
   const output = path.join(outDir, `${item.slug}.webp`);
   const quality = item.quality ?? 80;
@@ -181,7 +189,7 @@ await fs.writeFile(
 );
 
 const markSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0b1220"/>
+  <rect width="64" height="64" rx="14" fill="#0a1b3d"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
     <path d="M8 40h22.5" stroke="#ffffff"/>
     <path d="M32 43.4V47M24 49.5h16M27 53.5h10M29.5 57.5h5" stroke="#ffffff"/>

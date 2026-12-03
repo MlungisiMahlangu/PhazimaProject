@@ -6,18 +6,19 @@ import {
   Mail,
   MapPin,
   Clock,
-  Printer,
   ArrowUpRight,
   CheckCircle2,
 } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { Accordion } from "@/components/ui/Accordion";
+import { contactFaqs } from "@/data/faqs";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { breadcrumbJsonLd, faqJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact Us",
   description:
     "Contact Phazima Electrical Projects cc in Modder East, Springs. Call 082 549 7550, WhatsApp, email or send the enquiry form for industrial and commercial electrical work in Gauteng.",
   alternates: { canonical: "/contact" },
@@ -38,20 +39,23 @@ export default async function ContactPage({
   const defaultService =
     service && services.some((item) => item.slug === service) ? service : "";
 
-  const jsonLd = breadcrumbJsonLd([
-    { name: "Home", url: site.url },
-    { name: "Contact", url: `${site.url}/contact` },
-  ]);
+  const jsonLd = [
+    breadcrumbJsonLd([
+      { name: "Home", url: site.url },
+      { name: "Contact", url: `${site.url}/contact` },
+    ]),
+    faqJsonLd(contactFaqs),
+  ];
 
   return (
     <>
       <PageHero
-        eyebrow="Contact"
+        eyebrow="Contact Us"
         title="Tell us what the site needs."
         description="Send the detail through, call, or WhatsApp. We will come back to you during business hours with the next practical step."
         imageId="substation-sunset-hero"
         imageAlt="Electrical substation at sunset"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
       />
 
       <section className="bg-paper py-16 lg:py-24">
@@ -71,8 +75,8 @@ export default async function ContactPage({
           </div>
 
           <aside className="lg:col-span-5 xl:col-span-4">
-            <div className="overflow-hidden rounded-2xl bg-ink-950 text-white">
-              <div className="phase-line" />
+            <div className="overflow-hidden rounded-2xl bg-ink-900 text-white">
+              <div className="h-1 bg-safety-500" />
               <div className="p-6">
                 <h2 className="font-display text-xl font-semibold">Direct contact</h2>
                 <p className="mt-2 text-sm leading-relaxed text-white/55">
@@ -84,7 +88,7 @@ export default async function ContactPage({
                     href={site.phone.href}
                     className="flex items-center gap-3 rounded-xl bg-white/[0.04] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/[0.08]"
                   >
-                    <Phone className="h-4 w-4 shrink-0 text-brand-300" aria-hidden />
+                    <Phone className="h-4 w-4 shrink-0 text-safety-400" aria-hidden />
                     {site.phone.display}
                   </a>
                   <a
@@ -93,21 +97,21 @@ export default async function ContactPage({
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 rounded-xl bg-white/[0.04] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/[0.08]"
                   >
-                    <MessageCircle className="h-4 w-4 shrink-0 text-brand-300" aria-hidden />
+                    <MessageCircle className="h-4 w-4 shrink-0 text-safety-400" aria-hidden />
                     WhatsApp {site.whatsapp.display}
                   </a>
                   <a
                     href={site.emailHref}
                     className="flex items-center gap-3 rounded-xl bg-white/[0.04] px-4 py-3 text-sm font-semibold break-all text-white transition-colors hover:bg-white/[0.08]"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-brand-300" aria-hidden />
+                    <Mail className="h-4 w-4 shrink-0 text-safety-400" aria-hidden />
                     {site.email}
                   </a>
                 </div>
 
                 <dl className="mt-6 space-y-4 border-t border-white/10 pt-5 text-sm">
                   <div className="flex gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" aria-hidden />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-safety-400" aria-hidden />
                     <div>
                       <dt className="text-xs font-semibold tracking-[0.12em] text-white/40 uppercase">
                         Address
@@ -120,7 +124,7 @@ export default async function ContactPage({
                     </div>
                   </div>
                   <div className="flex gap-3">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" aria-hidden />
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-safety-400" aria-hidden />
                     <div>
                       <dt className="text-xs font-semibold tracking-[0.12em] text-white/40 uppercase">
                         Business hours
@@ -130,15 +134,6 @@ export default async function ContactPage({
                         <br />
                         Closed weekends &amp; public holidays
                       </dd>
-                    </div>
-                  </div>
-                  <div className="flex gap-3">
-                    <Printer className="mt-0.5 h-4 w-4 shrink-0 text-white/30" aria-hidden />
-                    <div>
-                      <dt className="text-xs font-semibold tracking-[0.12em] text-white/40 uppercase">
-                        Fax
-                      </dt>
-                      <dd className="mt-1 text-white/45">{site.fax}</dd>
                     </div>
                   </div>
                 </dl>
@@ -153,7 +148,7 @@ export default async function ContactPage({
                 {nextSteps.map((step) => (
                   <li key={step} className="flex items-start gap-2.5 text-sm text-ink-600">
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-brand-600"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-safety-700"
                       aria-hidden
                     />
                     {step}
@@ -162,9 +157,7 @@ export default async function ContactPage({
               </ol>
             </div>
 
-            <p className="mt-4 text-xs leading-relaxed text-ink-500">
-              {site.serviceArea}
-            </p>
+            <p className="mt-4 text-xs leading-relaxed text-ink-500">{site.serviceArea}</p>
           </aside>
         </div>
       </section>
@@ -183,7 +176,7 @@ export default async function ContactPage({
               href={site.mapDirections}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-safety-700 hover:text-safety-800"
             >
               Get directions
               <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -200,11 +193,29 @@ export default async function ContactPage({
             />
           </div>
           <p className="mt-3 text-xs text-ink-500">
-            Please call ahead before visiting — the team is often on site.{" "}
-            <Link href="/contact" className="font-semibold text-brand-600">
-              Contact details
-            </Link>
+            Please call ahead before visiting — the team is often on site.
           </p>
+        </div>
+      </section>
+
+      <section className="bg-paper py-14 lg:py-20">
+        <div className="container-page grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <span className="eyebrow">Questions</span>
+            <h2 className="mt-4 text-2xl font-semibold text-ink-900 sm:text-3xl">
+              Before you send an enquiry
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-ink-500">
+              The questions we are asked most often. If yours is not here,{" "}
+              <Link href="/contact" className="font-semibold text-safety-700">
+                ask us directly
+              </Link>
+              .
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            <Accordion items={contactFaqs} className="rounded-2xl bg-white px-6 py-2" />
+          </div>
         </div>
       </section>
 

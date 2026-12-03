@@ -5,44 +5,39 @@
   --font-body: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-wordmark: var(--font-playfair), Georgia, "Times New Roman", serif;
 
-  --color-ink-950: #060a12;
-  --color-ink-900: #0b1220;
-  --color-ink-800: #101a2b;
-  --color-ink-700: #18243a;
-  --color-ink-600: #22314b;
-  --color-ink-500: #33425e;
-  --color-steel-400: #5b6a83;
-  --color-steel-300: #8a97ab;
-  --color-mist-50: #f7f8fa;
-  --color-mist-100: #eef0f4;
-  --color-mist-200: #e1e5ec;
-  --color-mist-300: #cdd3dd;
-  --color-paper: #f6f7f9;
+  --color-ink-950: #06132b;
+  --color-ink-900: #0a1b3d;
+  --color-ink-800: #0b2147;
+  --color-ink-700: #12305f;
+  --color-ink-600: #1d3f73;
+  --color-ink-500: #3d557e;
+  --color-steel-400: #5f6f8a;
+  --color-steel-300: #8b97ab;
+  --color-mist-50: #f7f9fc;
+  --color-mist-100: #eef2f7;
+  --color-mist-200: #e2e8f1;
+  --color-mist-300: #cfd8e5;
+  --color-cloud: #f1f4f9;
+  --color-paper: #ffffff;
 
-  --color-brand-700: #a30d24;
-  --color-brand-600: #bf1730;
-  --color-brand-500: #d7263d;
-  --color-brand-400: #e8556a;
-  --color-brand-300: #f28897;
+  --color-safety-800: #6b4d00;
+  --color-safety-700: #8a6400;
+  --color-safety-600: #e3aa00;
+  --color-safety-500: #ffc20e;
+  --color-safety-400: #ffd24d;
+  --color-safety-300: #ffe08a;
 
+  --color-alert: #b42318;
+
+  /* Real logo mark conductors — use only in the wordmark and mark. */
   --color-phase-red: #d7263d;
   --color-phase-yellow: #f5c518;
   --color-phase-blue: #2f5bea;
 
-  --shadow-soft: 0 18px 50px -24px rgb(6 10 18 / 0.35);
-  --shadow-lift: 0 30px 70px -30px rgb(6 10 18 / 0.45);
+  --shadow-soft: 0 16px 40px -22px rgb(6 19 43 / 0.28);
+  --shadow-lift: 0 26px 60px -28px rgb(6 19 43 / 0.38);
 
-  --animate-marquee: marquee 38s linear infinite;
   --animate-pulse-soft: pulse-soft 4s ease-in-out infinite;
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
 
   @keyframes pulse-soft {
     0%,
@@ -70,13 +65,14 @@
   }
 
   ::selection {
-    background-color: var(--color-brand-500);
-    color: #ffffff;
+    background-color: var(--color-safety-500);
+    color: var(--color-ink-900);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-500);
-    outline-offset: 3px;
+    outline: 2px solid var(--color-ink-900);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px rgb(255 194 14 / 0.5);
   }
 
   h1,
@@ -84,7 +80,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
@@ -128,82 +124,87 @@
     }
   }
 
-  .phase-line {
-    height: 2px;
-    width: 100%;
-    background: linear-gradient(
-      90deg,
-      var(--color-phase-red) 0 33.33%,
-      var(--color-phase-yellow) 33.33% 66.66%,
-      var(--color-phase-blue) 66.66% 100%
-    );
-  }
-
-  .phase-rule {
-    position: relative;
-    padding-top: 1.25rem;
-  }
-
-  .phase-rule::before {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: 2px;
-    background: linear-gradient(
-      90deg,
-      var(--color-phase-red) 0 33.33%,
-      var(--color-phase-yellow) 33.33% 66.66%,
-      var(--color-phase-blue) 66.66% 100%
-    );
-  }
-
+  /* Uppercase label flanked by thin safety-yellow rules. */
   .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.625rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--color-brand-600);
+    color: var(--color-ink-900);
   }
 
-  .eyebrow::before {
+  .eyebrow::before,
+  .eyebrow::after {
     content: "";
     height: 2px;
-    width: 1.75rem;
-    background: linear-gradient(
-      90deg,
-      var(--color-phase-red) 0 33.33%,
-      var(--color-phase-yellow) 33.33% 66.66%,
-      var(--color-phase-blue) 66.66% 100%
-    );
+    width: 2rem;
+    background: var(--color-safety-500);
   }
 
   .eyebrow-light {
-    color: var(--color-brand-300);
+    color: var(--color-safety-300);
+  }
+
+  /* Angled yellow company tag used in the hero. */
+  .hero-tag {
+    display: inline-block;
+    background: var(--color-safety-500);
+    color: var(--color-ink-900);
+    padding: 0.4rem 1.35rem 0.4rem 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 0.7rem) 100%, 0 100%);
+  }
+
+  /* Angled dark panel on the right of the header. */
+  .header-panel {
+    clip-path: polygon(2.25rem 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .hero-corner {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: clamp(80px, 11vw, 168px);
+    aspect-ratio: 1;
+    background: var(--color-safety-500);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+
+  .about-clip {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 3.5rem) 100%, 0 100%);
+  }
+
+  @media (max-width: 767px) {
+    .about-clip {
+      clip-path: none;
+    }
+  }
+
+  .pylon-texture {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='220' viewBox='0 0 240 220'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='2'%3E%3Cpath d='M70 220 90 30h60l20 190M90 30 62 220M150 30l28 190M100 30h40M83 120h74M77 170h86M120 30V0M95 78h50'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 240px 220px;
   }
 
   .grid-lines {
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
     background-size: 72px 72px;
-  }
-
-  .text-gradient {
-    background: linear-gradient(92deg, #ffffff 20%, #c9d3e4 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
   }
 
   .card-hover {
     transition:
       transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.35s ease;
+      border-color 0.35s ease,
+      background-color 0.35s ease;
   }
 
   .card-hover:hover {
@@ -267,6 +268,14 @@
     animation: menu-slide 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
+  .quote-overlay[data-state="open"] {
+    animation: menu-fade 0.24s ease both;
+  }
+
+  .quote-panel[data-state="open"] {
+    animation: quote-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
   @keyframes menu-fade {
     from {
       opacity: 0;
@@ -282,6 +291,17 @@
     }
     to {
       transform: translateX(0);
+    }
+  }
+
+  @keyframes quote-in {
+    from {
+      transform: translateX(2.5rem);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
     }
   }
 }

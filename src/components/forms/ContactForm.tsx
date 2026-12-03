@@ -11,10 +11,10 @@ import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 const fieldClass =
-  "w-full rounded-xl border border-mist-300 bg-white px-3.5 py-3 text-sm text-ink-900 placeholder:text-steel-300 transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/15";
+  "w-full rounded-xl border border-mist-300 bg-white px-3.5 py-3 text-sm text-ink-900 placeholder:text-steel-300 transition-colors focus:border-ink-900 focus:outline-none focus:ring-2 focus:ring-safety-500/30";
 
 const labelClass = "mb-1.5 block text-[0.8rem] font-semibold text-ink-700";
-const errorClass = "mt-1.5 text-[0.75rem] font-medium text-brand-600";
+const errorClass = "mt-1.5 text-[0.75rem] font-medium text-alert";
 
 export function ContactForm({ defaultService = "" }: { defaultService?: string }) {
   const [status, setStatus] = useState<"idle" | "sent" | "error">("idle");
@@ -97,7 +97,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
   if (status === "sent") {
     return (
       <div className="rounded-2xl border border-mist-200 bg-white p-8">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-500/10 text-brand-600">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-safety-500/15 text-safety-700">
           <CheckCircle2 className="h-6 w-6" aria-hidden />
         </span>
         <h2 className="mt-5 font-display text-2xl font-semibold text-ink-900">
@@ -110,7 +110,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">
           <a
             href={site.phone.href}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-ink-900 px-5 text-sm font-semibold text-white hover:bg-ink-700"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-ink-900 px-5 text-sm font-semibold text-white hover:bg-ink-800"
           >
             <Phone className="h-4 w-4" aria-hidden />
             {site.phone.display}
@@ -128,7 +128,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-6 text-sm font-semibold text-brand-600 underline decoration-brand-500/30 underline-offset-4 hover:text-brand-700"
+          className="mt-6 text-sm font-semibold text-ink-900 underline decoration-safety-500 decoration-2 underline-offset-4 hover:text-safety-700"
         >
           Send another message
         </button>
@@ -148,9 +148,9 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
       {status === "error" ? (
         <div
           role="alert"
-          className="mb-6 rounded-xl border border-brand-500/25 bg-brand-500/5 p-4 text-sm leading-relaxed text-ink-700"
+          className="mb-6 rounded-xl border border-alert/25 bg-alert/5 p-4 text-sm leading-relaxed text-ink-700"
         >
-          <p className="font-semibold text-brand-700">
+          <p className="font-semibold text-alert">
             {rateLimited
               ? "Too many messages sent from this connection."
               : "The message could not be sent."}
@@ -163,18 +163,18 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
                 : "Please try again, or use the call, WhatsApp or email options alongside this form."}
           </p>
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.8rem] font-semibold">
-            <a href={site.phone.href} className="text-brand-700 hover:underline">
+            <a href={site.phone.href} className="text-ink-900 hover:underline">
               Call {site.phone.display}
             </a>
             <a
               href={site.whatsapp.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-brand-700 hover:underline"
+              className="text-ink-900 hover:underline"
             >
               WhatsApp
             </a>
-            <a href={site.emailHref} className="text-brand-700 hover:underline">
+            <a href={site.emailHref} className="text-ink-900 hover:underline">
               Email
             </a>
           </div>
@@ -191,7 +191,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
             type="text"
             autoComplete="name"
             placeholder="Your name"
-            className={cn(fieldClass, errors.name && "border-brand-500")}
+            className={cn(fieldClass, errors.name && "border-alert")}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "name-error" : undefined}
             {...register("name")}
@@ -226,7 +226,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
             type="tel"
             autoComplete="tel"
             placeholder="Contact number"
-            className={cn(fieldClass, errors.phone && "border-brand-500")}
+            className={cn(fieldClass, errors.phone && "border-alert")}
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? "phone-error" : undefined}
             {...register("phone")}
@@ -247,7 +247,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
             type="email"
             autoComplete="email"
             placeholder="you@company.co.za"
-            className={cn(fieldClass, errors.email && "border-brand-500")}
+            className={cn(fieldClass, errors.email && "border-alert")}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "email-error" : undefined}
             {...register("email")}
@@ -265,7 +265,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
           </label>
           <select
             id="service"
-            className={cn(fieldClass, errors.service && "border-brand-500")}
+            className={cn(fieldClass, errors.service && "border-alert")}
             aria-invalid={Boolean(errors.service)}
             aria-describedby={errors.service ? "service-error" : undefined}
             {...register("service")}
@@ -293,7 +293,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
             id="message"
             rows={5}
             placeholder="Site location, the work required, and any timing constraints."
-            className={cn(fieldClass, "resize-y", errors.message && "border-brand-500")}
+            className={cn(fieldClass, "resize-y", errors.message && "border-alert")}
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? "message-error" : undefined}
             {...register("message")}
@@ -320,7 +320,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
           <label className="flex items-start gap-3 text-[0.8rem] leading-relaxed text-ink-600">
             <input
               type="checkbox"
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-mist-300 accent-brand-500"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-mist-300 accent-safety-500"
               {...register("consent")}
             />
             <span>
@@ -328,7 +328,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
               this enquiry, as described in the{" "}
               <Link
                 href="/privacy-policy"
-                className="font-semibold text-brand-600 underline decoration-brand-500/30 underline-offset-2 hover:text-brand-700"
+                className="font-semibold text-ink-900 underline decoration-safety-500 decoration-2 underline-offset-2 hover:text-safety-700"
               >
                 privacy policy
               </Link>
@@ -341,7 +341,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-6 text-sm font-semibold text-white shadow-[0_10px_30px_-12px_rgba(215,38,61,0.75)] transition-colors hover:bg-brand-600 disabled:opacity-70"
+        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-safety-500 px-6 text-sm font-bold text-ink-900 transition-colors hover:bg-safety-400 disabled:opacity-70"
       >
         {isSubmitting ? (
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
@@ -357,7 +357,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700"
+          className="inline-flex items-center gap-1.5 font-semibold text-ink-900 hover:text-safety-700"
         >
           <MessageCircle className="h-4 w-4" aria-hidden />
           Send this message via WhatsApp

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <section className="bg-ink-950 pt-32 pb-12 text-white sm:pt-36">
+      <section className="bg-ink-900 pt-14 pb-12 text-white sm:pt-16">
         <div className="container-page">
           <p className="eyebrow eyebrow-light">Legal</p>
           <h1 className="mt-4 text-3xl font-semibold sm:text-4xl">Privacy policy</h1>
@@ -33,9 +33,9 @@ export default function PrivacyPolicyPage() {
               Who we are
             </h2>
             <p className="mt-3">
-              {site.name}, company registration {site.regNo}, based at {site.address.full}.
+              {site.name}, based at {site.address.full}.
               You can contact us about privacy matters at{" "}
-              <a href={site.emailHref} className="font-semibold text-brand-600">
+              <a href={site.emailHref} className="font-semibold text-safety-700">
                 {site.email}
               </a>{" "}
               or {site.phone.display}.
@@ -114,7 +114,7 @@ export default function PrivacyPolicyPage() {
                 href="https://inforegulator.org.za"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-brand-600"
+                className="font-semibold text-safety-700"
               >
                 inforegulator.org.za
               </a>
@@ -141,11 +141,11 @@ export default function PrivacyPolicyPage() {
 
             <p className="mt-10">
               See also our{" "}
-              <Link href="/terms" className="font-semibold text-brand-600">
+              <Link href="/terms" className="font-semibold text-safety-700">
                 website terms
               </Link>{" "}
               and{" "}
-              <Link href="/contact" className="font-semibold text-brand-600">
+              <Link href="/contact" className="font-semibold text-safety-700">
                 contact details
               </Link>
               .

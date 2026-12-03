@@ -7,13 +7,14 @@ import { PageHero } from "@/components/sections/PageHero";
 import { ServiceCard } from "@/components/sections/ServiceCard";
 import { Accordion } from "@/components/ui/Accordion";
 import { Reveal } from "@/components/ui/Reveal";
-import { ButtonLink, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { QuoteButton } from "@/components/quote/QuoteButton";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { getService, services } from "@/data/services";
 import { getProject } from "@/data/projects";
 import { site } from "@/data/site";
 import { getImage } from "@/lib/images";
-import { cn, quoteHref } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/structured-data";
 
 export const dynamicParams = false;
@@ -94,10 +95,10 @@ export default async function ServiceDetailPage({ params }: Props) {
         ]}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={quoteHref(service.slug)} variant="primary" size="lg">
+          <QuoteButton service={service.slug} variant="primary" size="lg">
             Request a Quote
             <ArrowRight className="h-4 w-4" aria-hidden />
-          </ButtonLink>
+          </QuoteButton>
           <a
             href={site.phone.href}
             className={cn(
@@ -130,7 +131,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             <div className="mt-10 grid gap-x-8 gap-y-4 border-t border-mist-200 pt-8 sm:grid-cols-2">
               {service.included.map((item) => (
                 <div key={item} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500/10 text-brand-600">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-safety-500/15 text-ink-900">
                     <Check className="h-3 w-3" strokeWidth={3} aria-hidden />
                   </span>
                   <p className="text-sm leading-relaxed text-ink-700">{item}</p>
@@ -140,8 +141,8 @@ export default async function ServiceDetailPage({ params }: Props) {
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="sticky top-28 overflow-hidden rounded-2xl bg-ink-950 text-white">
-              <div className="phase-line" />
+            <div className="sticky top-24 overflow-hidden rounded-2xl bg-ink-950 text-white">
+              <div className="h-1 bg-safety-500" />
               <div className="p-6">
                 <p className="eyebrow eyebrow-light">Next step</p>
                 <h2 className="mt-3 font-display text-xl font-semibold">
@@ -152,19 +153,19 @@ export default async function ServiceDetailPage({ params }: Props) {
                   needed and quote on the scope — no prices are listed online because every
                   site is different.
                 </p>
-                <ButtonLink
-                  href={quoteHref(service.slug)}
+                <QuoteButton
+                  service={service.slug}
                   variant="primary"
                   className="mt-6 w-full"
                 >
                   Request a Quote
-                </ButtonLink>
+                </QuoteButton>
                 <div className="mt-5 space-y-3 text-sm">
                   <a
                     href={site.phone.href}
                     className="flex items-center gap-3 text-white/75 hover:text-white"
                   >
-                    <Phone className="h-4 w-4 text-brand-300" aria-hidden />
+                    <Phone className="h-4 w-4 text-safety-400" aria-hidden />
                     {site.phone.display}
                   </a>
                   <a
@@ -173,7 +174,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 text-white/75 hover:text-white"
                   >
-                    <MessageCircle className="h-4 w-4 text-brand-300" aria-hidden />
+                    <MessageCircle className="h-4 w-4 text-safety-400" aria-hidden />
                     WhatsApp us
                   </a>
                 </div>
@@ -216,7 +217,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 </p>
                 <Link
                   href="/contact"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-safety-700 hover:text-safety-800"
                 >
                   Talk to us
                   <ArrowRight className="h-4 w-4" aria-hidden />
@@ -242,7 +243,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-900"
               >
                 View the gallery
-                <ArrowRight className="h-4 w-4 text-brand-600" aria-hidden />
+                <ArrowRight className="h-4 w-4 text-safety-700" aria-hidden />
               </Link>
             </div>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -283,7 +284,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             </p>
             <a
               href={site.phone.href}
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-safety-700 hover:text-safety-800"
             >
               <Phone className="h-4 w-4" aria-hidden />
               {site.phone.display}
@@ -294,8 +295,6 @@ export default async function ServiceDetailPage({ params }: Props) {
           </div>
         </div>
       </section>
-
-      <CtaBand />
 
       <section className="bg-white py-16 lg:py-20">
         <div className="container-page">
@@ -311,7 +310,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-900"
             >
               All services
-              <ArrowRight className="h-4 w-4 text-brand-600" aria-hidden />
+              <ArrowRight className="h-4 w-4 text-safety-700" aria-hidden />
             </Link>
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -321,6 +320,8 @@ export default async function ServiceDetailPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      <CtaBand />
 
       <script
         type="application/ld+json"

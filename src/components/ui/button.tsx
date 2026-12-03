@@ -8,12 +8,12 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-brand-500 text-white shadow-[0_10px_30px_-12px_rgba(215,38,61,0.75)] hover:bg-brand-600 hover:shadow-[0_14px_34px_-12px_rgba(215,38,61,0.85)]",
-        dark: "bg-ink-900 text-white hover:bg-ink-700",
+          "bg-safety-500 text-ink-900 shadow-[0_12px_30px_-14px_rgba(6,19,43,0.55)] hover:bg-safety-400",
+        dark: "bg-ink-900 text-white hover:bg-ink-800",
         outline:
-          "border border-ink-900/20 bg-transparent text-ink-900 hover:border-ink-900/40 hover:bg-ink-900/5",
+          "border border-ink-900/25 bg-transparent text-ink-900 hover:border-ink-900/50 hover:bg-ink-900/5",
         outlineLight:
-          "border border-white/30 bg-white/5 text-white backdrop-blur-sm hover:border-white/60 hover:bg-white/10",
+          "border border-white/45 bg-white/5 text-white backdrop-blur-sm hover:border-white/80 hover:bg-white/10",
         ghost: "text-ink-700 hover:bg-ink-900/5 hover:text-ink-900",
         white: "bg-white text-ink-900 hover:bg-mist-100",
       },

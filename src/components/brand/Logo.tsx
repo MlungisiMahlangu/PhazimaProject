@@ -27,7 +27,7 @@ export function Logo({ onDark = false, className, markClassName, href = "/" }: L
         <span
           className={cn(
             "font-wordmark text-[1.45rem] leading-none font-extrabold tracking-[0.07em]",
-            onDark ? "text-brand-400" : "text-brand-600",
+            onDark ? "text-[#f2556a]" : "text-phase-red",
           )}
         >
           PHAZIMA

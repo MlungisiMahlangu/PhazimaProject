@@ -75,7 +75,7 @@ export function ProjectGallery() {
             />
             <span className="absolute inset-0 bg-gradient-to-t from-ink-950/75 via-ink-950/5 to-transparent opacity-100 md:opacity-0 md:transition-opacity md:duration-300 md:group-hover:opacity-100" />
             <span className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-3 opacity-100 md:opacity-0 md:transition-opacity md:duration-300 md:group-hover:opacity-100">
-              <span className="text-[0.58rem] font-semibold tracking-[0.14em] text-brand-300 uppercase">
+              <span className="text-[0.58rem] font-semibold tracking-[0.14em] text-safety-300 uppercase">
                 {project.category}
               </span>
               <span className="text-[0.72rem] leading-snug font-medium text-white">
@@ -163,7 +163,7 @@ export function ProjectGallery() {
             </div>
 
             <div className="px-4 pt-3 pb-6 text-center sm:px-6">
-              <p className="text-[0.6rem] font-semibold tracking-[0.16em] text-brand-300 uppercase">
+              <p className="text-[0.6rem] font-semibold tracking-[0.16em] text-safety-300 uppercase">
                 {active?.category}
               </p>
               <p className="mt-1 text-sm text-white/80">{active?.caption}</p>

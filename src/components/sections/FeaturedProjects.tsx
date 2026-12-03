@@ -21,7 +21,7 @@ export function FeaturedProjects() {
           >
             View the full gallery
             <ArrowRight
-              className="h-4 w-4 text-brand-600 transition-transform group-hover:translate-x-1"
+              className="h-4 w-4 text-safety-700 transition-transform group-hover:translate-x-1"
               aria-hidden
             />
           </Link>
@@ -48,7 +48,7 @@ export function FeaturedProjects() {
                 <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-ink-950/10 to-transparent opacity-100 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 opacity-100 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100">
                   <div>
-                    <p className="text-[0.6rem] font-semibold tracking-[0.14em] text-brand-300 uppercase">
+                    <p className="text-[0.6rem] font-semibold tracking-[0.14em] text-safety-300 uppercase">
                       {project.category}
                     </p>
                     <p className="mt-1 text-xs leading-snug font-medium text-white">

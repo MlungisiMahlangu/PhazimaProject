@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <>
-      <section className="bg-ink-950 pt-32 pb-12 text-white sm:pt-36">
+      <section className="bg-ink-900 pt-14 pb-12 text-white sm:pt-16">
         <div className="container-page">
           <p className="eyebrow eyebrow-light">Legal</p>
           <h1 className="mt-4 text-3xl font-semibold sm:text-4xl">Website terms</h1>
@@ -94,7 +94,7 @@ export default function TermsPage() {
             </h2>
             <p className="mt-3">
               {site.name}, {site.address.full}. Telephone {site.phone.display}. Email{" "}
-              <a href={site.emailHref} className="font-semibold text-brand-600">
+              <a href={site.emailHref} className="font-semibold text-safety-700">
                 {site.email}
               </a>
               .
@@ -102,7 +102,7 @@ export default function TermsPage() {
 
             <p className="mt-10">
               See also our{" "}
-              <Link href="/privacy-policy" className="font-semibold text-brand-600">
+              <Link href="/privacy-policy" className="font-semibold text-safety-700">
                 privacy policy
               </Link>
               .

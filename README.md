@@ -24,6 +24,22 @@ testimonials.
 | Images    | Sharp pipeline → WebP + blur placeholders, `next/image`    |
 | Hosting   | Vercel (Analytics + Speed Insights)                        |
 
+## Design system
+
+The site uses a navy and safety-yellow identity defined as Tailwind v4 theme tokens in
+`src/app/globals.css`:
+
+- `--color-ink-*` — navy scale used for text, headers and dark sections.
+- `--color-safety-*` — yellow used for primary actions and accents. Yellow text only
+  appears on navy backgrounds; links on white use the darker `safety-700`.
+- `--color-steel-*`, `--color-mist-*`, `--color-cloud` — neutrals.
+- Type: Sora (display), Manrope (body), Playfair Display (wordmark only).
+
+Custom utilities include `.header-panel` (angled contact panel), `.hero-tag`,
+`.about-clip`, `.pylon-texture` and `.eyebrow` / `.eyebrow-light`. The sticky header
+condenses on scroll, the services menu is CSS-driven, and every quote CTA opens the global
+Radix dialog from `src/components/quote/`.
+
 ## Getting started
 
 Requires Node.js 20.9 or newer.
@@ -60,6 +76,7 @@ is fully functional.
 | `CONTACT_TO_EMAIL`     | For email | Inbox that receives enquiries                              |
 | `CONTACT_FROM_EMAIL`   | For email | Verified Resend sender, e.g. `Phazima Website <web@domain>`|
 | `NEXT_PUBLIC_SITE_URL` | Yes      | Canonical origin, no trailing slash (used in metadata/SEO) |
+| `NEXT_PUBLIC_GSC_VERIFICATION` | No | Google Search Console verification token                 |
 
 None of these are exposed to the browser except `NEXT_PUBLIC_SITE_URL`.
 
@@ -69,22 +86,35 @@ Most copy lives in typed data files, not in JSX.
 
 | File                        | What it controls                                                  |
 | --------------------------- | ----------------------------------------------------------------- |
-| `src/data/site.ts`          | Phone, WhatsApp, email, address, hours, registrations, nav, map   |
+| `src/data/site.ts`          | Phone, WhatsApp, email, address, hours, nav, map, socials         |
 | `src/data/services.ts`      | The ten services, summaries, inclusions, applications and FAQs    |
 | `src/data/company.ts`       | Sector list, process steps and differentiators                    |
 | `src/data/projects.ts`      | Gallery projects, categories, captions and featured selections    |
 | `src/app/*/page.tsx`        | Page-specific headings, intro copy and metadata                   |
 | `src/lib/structured-data.ts`| JSON-LD (Electrician, Service, FAQ, Breadcrumb)                   |
 
+In `src/data/site.ts`:
+
+- `SHOW_REGISTRATIONS` / `REGISTRATION_LINE` gate the single ECB/ECA credit line.
+- `mission` and `vision` render only when given copy — they are intentionally blank.
+- `socials` only accepts real profile URLs. WhatsApp is live; Facebook and Instagram are
+  commented placeholders until the client supplies URLs.
+- `ABOUT_IMAGE` points at the home About-band photo. Swap its `id` for a real team photo
+  once one is available; the current photo is the only AI-generated image on the site.
+- Registration and VAT numbers, fax and founding year are deliberately not displayed.
+
+
 Page metadata (title, description, canonical) is exported from each `page.tsx`; the
 title template lives in `src/app/layout.tsx`.
 
 ### Photos
 
-Source photographs are kept out of git in `_source/picss/`. To refresh the site imagery:
+Source photographs are kept out of git in `_source/picss/`, with the home About-band
+image under `_source/picss2/pics2/`. To refresh the site imagery:
 
-1. Drop the originals into `_source/picss/`.
-2. Update the `file → slug` map at the top of `scripts/optimize-images.mjs`.
+1. Drop the originals into `_source/picss/` (or the folder named in the script).
+2. Update the `file → slug` map at the top of `scripts/optimize-images.mjs` — entries can
+   override `dir` per image.
 3. Run `npm run images`.
 
 The script writes optimised WebP files to `public/images/`, regenerates

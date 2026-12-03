@@ -5,6 +5,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
+import { QuoteProvider } from "@/components/quote/QuoteProvider";
 import { site } from "@/data/site";
 import { localBusinessJsonLd } from "@/lib/structured-data";
 import "./globals.css";
@@ -84,10 +86,13 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/manifest.webmanifest",
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
+    : undefined,
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1220",
+  themeColor: "#0a1b3d",
   colorScheme: "light",
 };
 
@@ -104,11 +109,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <div className="h-20 md:hidden" aria-hidden />
-        <MobileActionBar />
+        <QuoteProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+          <MobileActionBar />
+          <WhatsAppFab />
+        </QuoteProvider>
         <Analytics />
         <SpeedInsights />
         <script

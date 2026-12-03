@@ -54,7 +54,7 @@ export function MiniContact() {
           <div className="grid gap-5 border-t border-mist-200 pt-6 sm:grid-cols-2 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
             <div>
               <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-ink-500 uppercase">
-                <Clock className="h-3.5 w-3.5 text-brand-600" aria-hidden />
+                <Clock className="h-3.5 w-3.5 text-safety-700" aria-hidden />
                 Hours
               </p>
               <p className="mt-2 text-sm leading-relaxed text-ink-700">
@@ -65,14 +65,14 @@ export function MiniContact() {
             </div>
             <div>
               <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-ink-500 uppercase">
-                <MapPin className="h-3.5 w-3.5 text-brand-600" aria-hidden />
+                <MapPin className="h-3.5 w-3.5 text-safety-700" aria-hidden />
                 Visit
               </p>
               <a
                 href={site.mapDirections}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 block text-sm leading-relaxed text-ink-700 hover:text-brand-600"
+                className="mt-2 block text-sm leading-relaxed text-ink-700 hover:text-safety-700"
               >
                 {site.address.line1}
                 <br />
@@ -82,9 +82,9 @@ export function MiniContact() {
             <div className="sm:col-span-2">
               <a
                 href={site.emailHref}
-                className="flex items-center gap-2 text-sm break-all text-ink-700 hover:text-brand-600"
+                className="flex items-center gap-2 text-sm break-all text-ink-700 hover:text-safety-700"
               >
-                <Mail className="h-4 w-4 shrink-0 text-brand-600" aria-hidden />
+                <Mail className="h-4 w-4 shrink-0 text-safety-700" aria-hidden />
                 {site.email}
               </a>
             </div>

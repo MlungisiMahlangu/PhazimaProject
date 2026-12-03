@@ -33,7 +33,7 @@ export function Accordion({
                 "group flex w-full items-start justify-between gap-4 py-5 text-left text-[0.98rem] font-semibold transition-colors",
                 tone === "dark"
                   ? "text-white hover:text-white/80"
-                  : "text-ink-900 hover:text-brand-600",
+                  : "text-ink-900 hover:text-safety-700",
               )}
             >
               <span>{item.q}</span>

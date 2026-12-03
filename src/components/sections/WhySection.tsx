@@ -3,18 +3,16 @@ import { ShieldCheck } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { whyPhazima } from "@/data/company";
-import { site } from "@/data/site";
+import { REGISTRATION_LINE, SHOW_REGISTRATIONS } from "@/data/site";
 import { getImage } from "@/lib/images";
-
-const phaseDot = ["bg-phase-red", "bg-phase-yellow", "bg-phase-blue"];
 
 export function WhySection() {
   const image = getImage("technician-battery-rack");
 
   return (
-    <section className="relative overflow-hidden bg-ink-950 py-20 text-white lg:py-28">
-      <div className="absolute inset-0 grid-lines opacity-30" />
-      <div className="absolute top-0 right-0 h-72 w-72 rounded-full bg-brand-600/10 blur-3xl" />
+    <section className="relative overflow-hidden bg-ink-900 py-20 text-white lg:py-28">
+      <div className="absolute inset-0 grid-lines opacity-25" aria-hidden />
+      <div className="absolute -top-10 right-0 h-72 w-72 rounded-full bg-safety-500/10 blur-3xl" aria-hidden />
 
       <div className="container-page relative">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -45,13 +43,12 @@ export function WhySection() {
               </div>
             </Reveal>
 
-            <div className="mt-6 flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-300" aria-hidden />
-              <p className="text-xs leading-relaxed text-white/60">
-                Registered with the Electrical Contracting Board and the Electrical
-                Contractors&apos; Association. {site.name} — Reg. {site.regNo}.
-              </p>
-            </div>
+            {SHOW_REGISTRATIONS ? (
+              <div className="mt-6 flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-safety-400" aria-hidden />
+                <p className="text-xs leading-relaxed text-white/60">{REGISTRATION_LINE}.</p>
+              </div>
+            ) : null}
           </div>
 
           <div className="lg:col-span-7">
@@ -60,10 +57,7 @@ export function WhySection() {
                 <Reveal key={item.title} delay={Math.min(index * 0.05, 0.25)}>
                   <div className="border-t border-white/10 pt-5">
                     <div className="flex items-center gap-2.5">
-                      <span
-                        className={`h-2 w-2 rounded-full ${phaseDot[index % 3]}`}
-                        aria-hidden
-                      />
+                      <span className="h-2 w-2 rounded-full bg-safety-500" aria-hidden />
                       <span className="font-display text-xs font-semibold tracking-[0.15em] text-white/35">
                         0{index + 1}
                       </span>

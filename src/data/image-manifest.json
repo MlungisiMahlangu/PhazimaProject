@@ -1,4 +1,10 @@
 {
+  "about-electrician-control-panel": {
+    "src": "/images/about-electrician-control-panel.webp",
+    "width": 1800,
+    "height": 675,
+    "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQAwCdASoYAAkAPvVmqk4qpaOiMAgBUB6JZACdIIjBrHlAcwFu6XAA+5nAjRHJ6ONrO603YZW+co/1TLB5hWcuFE/Cmo32PsDb04LsvuJvKnozB0V7BEkODFUML0NYHEHrpKOrtQKs+vLNjBIhj9nqznFVqyviqje4Rhk5OckQ3jXDNAAAAA=="
+  },
   "substation-sunset-hero": {
     "src": "/images/substation-sunset-hero.webp",
     "width": 2048,

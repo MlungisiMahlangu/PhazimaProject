@@ -83,17 +83,17 @@ export function PageHero({
         className={cn(
           "container-page relative flex flex-col justify-end",
           size === "lg"
-            ? "min-h-[520px] pb-16 md:min-h-[560px] md:pb-20"
-            : "min-h-[400px] pb-14 md:min-h-[440px] md:pb-16",
+            ? "min-h-[440px] pb-14 md:min-h-[500px] md:pb-16"
+            : "min-h-[340px] pb-12 md:min-h-[380px] md:pb-14",
         )}
       >
-        <div className="pt-28 md:pt-32">
+        <div className="pt-10 md:pt-14">
           {breadcrumbs ? <Breadcrumbs items={breadcrumbs} onDark /> : null}
           <p className="eyebrow eyebrow-light mt-6">{eyebrow}</p>
-          <h1 className="mt-4 max-w-4xl text-[2.35rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-5xl lg:text-[3.4rem]">
+          <h1 className="mt-4 max-w-4xl text-[2.35rem] leading-[1.05] font-bold tracking-[-0.03em] sm:text-5xl lg:text-[3.4rem]">
             {title}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
             {description}
           </p>
           {children ? <div className="mt-8">{children}</div> : null}

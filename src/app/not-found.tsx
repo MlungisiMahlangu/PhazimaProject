@@ -15,7 +15,7 @@ export default function NotFound() {
   return (
     <section className="relative flex min-h-[80svh] items-center overflow-hidden bg-ink-950 py-32 text-white">
       <div className="absolute inset-0 grid-lines opacity-25" />
-      <div className="absolute -top-24 right-0 h-96 w-96 rounded-full bg-brand-600/15 blur-3xl" />
+      <div className="absolute -top-24 right-0 h-96 w-96 rounded-full bg-safety-500/10 blur-3xl" />
       <div className="container-page relative">
         <Logo onDark />
         <p className="mt-12 font-display text-[6rem] leading-none font-bold text-white/[0.08] sm:text-[9rem]">

@@ -29,10 +29,10 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          background: "#0b1220",
+          background: "#0a1b3d",
           color: "white",
           position: "relative",
-          padding: "64px 72px",
+          padding: "60px 72px",
           fontFamily: "sans-serif",
         }}
       >
@@ -42,10 +42,9 @@ export default function OpengraphImage() {
             top: 0,
             left: 0,
             right: 0,
-            height: 4,
+            height: 8,
             display: "flex",
-            background:
-              "linear-gradient(90deg, #d7263d 0%, #d7263d 33%, #f5c518 33%, #f5c518 66%, #2f5bea 66%, #2f5bea 100%)",
+            background: "#ffc20e",
           }}
         />
 
@@ -53,8 +52,8 @@ export default function OpengraphImage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`data:image/svg+xml;utf8,${encodeURIComponent(mark)}`}
-            width={86}
-            height={86}
+            width={80}
+            height={80}
             alt=""
           />
           <div style={{ display: "flex", flexDirection: "column" }}>
@@ -63,7 +62,7 @@ export default function OpengraphImage() {
                 fontSize: 40,
                 fontWeight: 800,
                 letterSpacing: "0.06em",
-                color: "#f28897",
+                color: "#f2556a",
                 lineHeight: 1,
               }}
             >
@@ -72,7 +71,7 @@ export default function OpengraphImage() {
             <div
               style={{
                 marginTop: 8,
-                fontSize: 14,
+                fontSize: 13,
                 letterSpacing: "0.34em",
                 color: "rgba(255,255,255,0.6)",
               }}
@@ -82,28 +81,39 @@ export default function OpengraphImage() {
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", marginTop: 78 }}>
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 64 }}>
           <div
             style={{
-              fontSize: 64,
+              display: "flex",
+              flexDirection: "column",
+              fontSize: 70,
               fontWeight: 700,
-              lineHeight: 1.06,
+              lineHeight: 1.04,
               letterSpacing: "-0.03em",
-              maxWidth: 900,
             }}
           >
-            Industrial & commercial electrical contracting.
+            <span>Powering Industry.</span>
+            <span style={{ color: "#ffc20e" }}>Connecting Possibilities.</span>
           </div>
           <div
             style={{
               marginTop: 24,
-              fontSize: 26,
-              color: "rgba(255,255,255,0.65)",
+              display: "flex",
+              width: 96,
+              height: 6,
+              background: "#ffc20e",
+            }}
+          />
+          <div
+            style={{
+              marginTop: 22,
+              fontSize: 24,
+              color: "rgba(255,255,255,0.68)",
               lineHeight: 1.4,
-              maxWidth: 820,
+              maxWidth: 840,
             }}
           >
-            Installations · Standby power · Switchboards · Backup & solar · Certification
+            Industrial &amp; commercial electrical contracting · Springs, Gauteng
           </div>
         </div>
 
@@ -113,17 +123,17 @@ export default function OpengraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(255,255,255,0.14)",
+            borderTop: "1px solid rgba(255,255,255,0.16)",
             paddingTop: 22,
             fontSize: 18,
-            color: "rgba(255,255,255,0.55)",
+            color: "rgba(255,255,255,0.6)",
           }}
         >
           <div style={{ display: "flex" }}>
-            Springs, Gauteng · {site.phone.display} · {site.email}
+            {site.address.short} · {site.phone.display} · {site.email}
           </div>
-          <div style={{ display: "flex", color: "rgba(255,255,255,0.4)" }}>
-            ECB &amp; ECA registered · Reg. {site.regNo}
+          <div style={{ display: "flex", color: "#ffd24d" }}>
+            SANS 10142-1 · OHS Act
           </div>
         </div>
       </div>
