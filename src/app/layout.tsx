@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Phazima Electrical Projects cc",
     description:
-      "Industrial and commercial electrical contracting in Springs, Gauteng. Registered with ECB & ECA.",
+      "Industrial and commercial electrical contracting in Springs, Gauteng. Registered with the ECA.",
   },
   robots: {
     index: true,
@@ -114,8 +114,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <WhatsAppFab />
         </QuoteProvider>
-        <Analytics />
-        <SpeedInsights />
+        {process.env.NEXT_PUBLIC_VERCEL_ENV ? (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        ) : null}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd()) }}

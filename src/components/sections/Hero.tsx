@@ -21,14 +21,14 @@ export function Hero() {
         src={heroImage.src}
         alt="High-voltage electrical substation at sunset in Gauteng"
         fill
-        priority
+        preload
+        quality={90}
         sizes="100vw"
         placeholder="blur"
         blurDataURL={heroImage.blurDataURL}
-        className="object-cover object-[66%_50%]"
+        className="object-cover object-[72%_50%]"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/15" />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/10 to-ink-950/30" />
+      <div className="hero-scrim" />
 
       <div className="hero-corner z-10" aria-hidden />
 
@@ -39,7 +39,7 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <h1 className="mt-7 text-[2.75rem] leading-[1.02] font-bold tracking-[-0.035em] sm:text-6xl lg:text-[4.25rem]">
+            <h1 className="mt-7 text-[2.75rem] leading-[1.02] font-bold tracking-[-0.035em] [text-shadow:0_2px_26px_rgba(6,19,43,0.5)] sm:text-6xl lg:text-[4.25rem]">
               Powering Industry.
               <span className="mt-1 block text-safety-400">Connecting Possibilities.</span>
             </h1>

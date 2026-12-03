@@ -149,13 +149,14 @@ export function Footer() {
               </li>
             </ul>
             <p>
+              {site.websiteByPrefix}{" "}
               <a
                 href={site.websiteByHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold text-white/70 transition-colors hover:text-white"
+                className="text-sm font-bold text-white underline decoration-safety-400 decoration-2 underline-offset-4 transition-colors hover:text-safety-300"
               >
-                {site.websiteBy}
+                {site.websiteByName}
               </a>
             </p>
           </div>

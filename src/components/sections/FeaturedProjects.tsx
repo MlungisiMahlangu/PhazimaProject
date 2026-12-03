@@ -36,6 +36,7 @@ export function FeaturedProjects() {
                 className="group relative mb-3 block break-inside-avoid overflow-hidden rounded-xl bg-mist-100 md:mb-4"
               >
                 <Image
+                  quality={90}
                   src={project.image.src}
                   alt={project.alt}
                   width={project.image.width}

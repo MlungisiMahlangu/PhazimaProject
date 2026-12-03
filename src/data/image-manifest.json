@@ -3,162 +3,162 @@
     "src": "/images/about-electrician-control-panel.webp",
     "width": 1800,
     "height": 675,
-    "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQAwCdASoYAAkAPvVmqk4qpaOiMAgBUB6JZACdIIjBrHlAcwFu6XAA+5nAjRHJ6ONrO603YZW+co/1TLB5hWcuFE/Cmo32PsDb04LsvuJvKnozB0V7BEkODFUML0NYHEHrpKOrtQKs+vLNjBIhj9nqznFVqyviqje4Rhk5OckQ3jXDNAAAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBACdASoYAAkAPt1cpkyopSOiMAgBEBuJZACdIIjgrRJXmZ44GqxqzAAA/ZoPgvORDytU42RPFaA7mWu+At0t/vG0fgnP9rUFrvWzLK563kIsVLmqyj8WysRka5Wm6D4ZoKLd25pxhcLBWPNTFPYgvi6ZMv4kW67rd7Ze0pQC1IUpxsVhTwyR6GKxtTxw0vGAAA=="
   },
   "substation-sunset-hero": {
     "src": "/images/substation-sunset-hero.webp",
     "width": 2048,
     "height": 768,
-    "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoYAAkAPvVEuFcqoqakGAFQHolmAJ0ygyWM4WBhOK0IAfmawAD++u8CDzXpCdN7Xtcb94wQ8htyp3eiQeToJ+Fr9P4Ad3v4Ok/OtU+Hs3IzEtBiT97irek25KQB8DKrD6I4wIcj5XoSDJwIDhakAAAA"
+    "blurDataURL": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBACdASoYAAkAPt0+s1SooiWjmAEQG4lmAJ0ygAowhmxzI4fXs6tiAAD++98M7kQEafTzJm17XJOBcHtv9qOK0hky6x5Q2WEc6/YLxWn9DpP7k+ukTRfbfdXNYtIIC6TGLkX+TlFjkcfzqUhChdwYSPBmqskNyxvOsqXhAdymnIAA"
   },
   "substation-golden-hour": {
     "src": "/images/substation-golden-hour.webp",
     "width": 2048,
     "height": 768,
-    "blurDataURL": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAwBACdASoYAAkAPvVoq06qpiOiMAgBUB6JbACdMoGvt2SgAvB/2vXmb9AA/tAxBtrBiGN1Nd9aGexVCQLnARa0GqSCe+Hr+EChejrLm5tiqDyrud37xUVcoxyp3cq+T7NRqFrzXZ25qz8zDLJ2WqK1HzC0v/8x1XP521tBOit7/Ja6A8XfOoX4KzRBqIhAAAA="
+    "blurDataURL": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACQBACdASoYAAkAPt1ep00opSOiMAgBEBuJbACdMoMlxEBb7dkjgLowmO+KMDgA/txqIyUmvrc81tGFSaaKoWlYXXNFp1KH4IGvRm6Gev2FzjQuj+DYqDSjwLMvN8S09g64W2aCZkGzUacwoV0YNjPOJGNkxFWAAutvM0tbNvhZo/U8/+E4hn6mYb9fxxjbyibe6W1hQAA="
   },
   "standby-generator-canopy": {
     "src": "/images/standby-generator-canopy.webp",
     "width": 1200,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAABQBQCdASoYACAAPvVsrlGqpaQiqAqpUB6JZgC2+yGFIAP9CQMOAwvZhIxk5AqQdCDYnIAA/vfqXq8KHGjppqAxSbFQ0aA/l0r7NgNnvPC//jG9m53w1QtqCWdOKGmcGLHpJvnlVX2st/FgNQZ6omMqiJuOI5Oyvy/UEn2WhCxHV0DqVFNkY5DjLIID9TSdG0eUf6vMdplhenkewphFcAYSXN3KqYod7thtRAMY7S6l7a7RQ39rJnUqaWGfdLr7VnsKm4L4KxJuW3lfQAvLlLv8b3nWFUyk2iyVu5CMpH2tGwI9budY8AAA"
+    "blurDataURL": "data:image/webp;base64,UklGRgABAABXRUJQVlA4IPQAAACwBQCdASoYACAAPt1iqU+opSOiKAqpEBuJZgC3vAgCAj4x4eHKQYZyKMjY2qZZtU51zue/+gAA/voZyZ6V/ARq84CeYlkNICVnkXlR8NzwGGuCtU4W3O/WokMgKmy/GCu+d8yYxtkvkAPfhUDdlTDN3vZp1xZf+nxLrETN+D2/5SGte+M1NZpqCbeX9jW+9ELm1U2gabQkQ7wTEm2joo9xWVVtFJkE6CuPw9pU4Sc9TgJ0vJjxHndLfrNw9LAvXVCU/OssuGrKOVQf+A7JbxcKj3mXKkXYDZEsny8tVNzqdpL6ho5JvND2rc31q5pK6DdGtFQA"
   },
   "standby-generator-open": {
     "src": "/images/standby-generator-open.webp",
     "width": 1600,
     "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADQBACdASoYABIAPvVysVMqpqSiqAgBUB6JZwCzgy6A2YhQ3Wgkdv9T8HPSjeU/gAD+6F6/zlbZUI0fBEdiWeSsIU1IcOpHtSipDyeD0FSJSNb3tie9ll7AdaJspiWsJcz6B+1C1+dB/WzQI/BfkrT/NBNcKl73qjCxZXElpEa/DK7cIeMHdm6guj9r/Kb5iz3GnwyFPkJMza70Mpi2LR/FCyqEsQAA"
+    "blurDataURL": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBQCdASoYABIAPt1orVEopaQiqAgBEBuJZwC2zagAzrPkdziSo4WDsmjuYSMWSK8gAAD+7joV8vWC4Q9mJBxNQPEOXDafs01fZcR4IDKtwxTIiqVNrgDE3X1LmV71KEin6lcFYVt6MoRbi+N8L6OKLw6/eLtJaGc8cRE3tKYdPeFwLErOggLHcsqcnf20RtP2LWxY1h76wpvBhDmSd5PhespV/YJBvzxrOEEePf3goCL4AAA="
   },
   "generator-control-panel": {
     "src": "/images/generator-control-panel.webp",
     "width": 900,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRhQBAABXRUJQVlA4IAgBAAAQBwCdASoYACsAPvV0sFOqpqQipWmZUB6JZQDHcAnLyyISuHgwrKJJkVfzqQCq/jRKGdBqkFdnjjiLN5yDbOruAAD89Wreu677JtqTrc5TPyHw5Uyl6n0wBKSfKOdTkG1rkrhbaVBDBOWF8tGwj/igDl/kACPc8ev2ieLi9C1uqOSQZ1zmBKwkONVCgJzfPGMkDD6PfUvuj/k/tUBBgHKC+AyYWkluw24zcBrX2B9wz8M0zutEITniX3r57+a4MtkdAq7HAgspwhNT+FgIkw1DyULg+v6MAzPLswgwhAY94eoivf+dzVhxVskuVSxcA64I54tVHMVAEeW/rDXxY09qrb7tgWpMQAA="
+    "blurDataURL": "data:image/webp;base64,UklGRigBAABXRUJQVlA4IBwBAADwBgCdASoYACsAPt1qq1GopaOipWmZEBuJZQDM1AgduyTz1iG3fhr9sIzsuXFtUigbpVPi33RsTulXOWSyDvxAAP4JjEEgMGVVTxMwtXX+nS4ldBYyHe3Y3mCl0EAqONcvb5UbeKXztxuymV9Pz6JTjM6b2E5a/czeOfZXBFEMUS1/1fDJKBshc7WvFZ7B5NVpqub+2vym4kDOwOS5vigHEqcT4uy9fg+r0zKVYnzMh6Jhfb+OmSbAabCHdx7F5M0hC5l+8abtM0ZKJKqQ63RXeiyGiHjJ4EBHObPJkrK6LqIBIjEJKptjDb4FR5vNZLNWtRQgkXpoyjcumgu0XlVW24blgY+Xtefk8DgaFp4lBGYmuJfH4ZF3AAAAAA=="
   },
   "generator-control-panel-detail": {
     "src": "/images/generator-control-panel-detail.webp",
     "width": 900,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRiIBAABXRUJQVlA4IBYBAADwBgCdASoYACsAPvVoqU+qpaOiMBqoAVAeiUAW+T/9jFG8Oh1tZy1qULaeWMlHbqCdeyqyU9qcE9qnjgQ432QAAP7egD16adlwEn4VB1fCmST9kWlyU8G4mJsCZAVkCbxaYS0MYhO8gegi3H7jNGEXYmrVrFf87DX9UXVpCkPelxMjmw9+o3KBiAOQCkcXGTBxv2pYc4ajs6Z7twAszv1THdQZRe3QKGh1L4JaHdxihksYEye3wAIu2v0OWSVpngJuK/y11HVxG+BXOOq52pNJVvyh/HVMVR7m9WRnhq/ULIm1mZnyxHeTa4ORRF4DpNE1W2L/AsQ351sPT0572tutwoJ6rDtIJSLJsf4kelVhm5nPTAAAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRjoBAABXRUJQVlA4IC4BAACwBgCdASoYACsAPt1epU2opSMiMBqoARAbiUAU5L/8u/iYEj8DmqHABHtVzRZwKa2X3eQi2Sxnt7xeYfX1MAD+5xPX0M1jjXY9wDJ5M4WT0z3UoacawZfrACcIQDZN4yrDde8Zu57UQ9w4HKyA3csEjDRn8FPaZDyEk4otPGKj7PNNfvJ3iEk582N01w+6IlyTHX02rqL494fkX6OlN7l+C/39URcNmjSb/uAa0LNAK/bbrco8D72seeIRf/T3S/wzSoJLRah4E/klM18Y6+iL/OakRXvfn7UptzgIqhfX3MrlwCWwxzTryhXcJvaYy30InYXxKHbeVE4hRKWAI+G+/kzJU8K3EXfdP4NiF48AU3Rz0nL+bC9I6GnlTK9jwXkAPyjiILY9k542AkgAAA=="
   },
   "generator-compound": {
     "src": "/images/generator-compound.webp",
     "width": 1600,
     "height": 900,
-    "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoYAA0APvVmq06qpaQiMAgBUB6JZACw7CKj3zfapwSw7Uf1kAD+hutrg8kop88XRjcT2cpg+151/n1EQEpBaSax+O/5wQ6qT/NDJ4oC91MPbHYQNfUsANixYRIrQp1QGOZjaA0vx9njTAAA"
+    "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABQBACdASoYAA0APt1cp0yopSOiMAgBEBuJZACw7CPYFJLF8ZdQxoMe+Q4AAP6r3ClhPCFcafpbhq7RO0wd/Q/qMOBHfHdOQbgnYc69DrIMVl9Uk9eHrkyxgqc9Ag/GbNtw74hEN0LjcfGoa/chG5XXFTZ3wDRCAAA="
   },
   "silent-generator-commercial": {
     "src": "/images/silent-generator-commercial.webp",
     "width": 412,
     "height": 436,
-    "blurDataURL": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBACdASoYABkAPvVorU8qpiSiKA1RUB6JYwDKtBItDpzMZeNGv1shAAD+rSI1XmzOJVDttHIhMfX4+2FWT38OncySUwxbudEqlsizGIetzFgPl/CxKj7s/K8YPTCls33SUAK8iYQxQvIb+mbqW8eQTN2KVcYTSWwQGNZrFm9OSAAA"
+    "blurDataURL": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACQBACdASoYABkAPt1eqE2opSQiKA1REBuJYwDE2AliCJ/3bS72WKlTUR4T9QAA/q2QElakTN/Y42XVddR6RyIbopsn1WgR5ra2hG8aIgf1pf59wkBjfpzoMS8fg1ElhB4YuTj4QFnzMLzxtQt6eAEZf7Za3v5EwhiheQ3AN63HzhYK0sQLKAJn9eofaIGQgAA="
   },
   "silent-generator-forklift": {
     "src": "/images/silent-generator-forklift.webp",
     "width": 976,
     "height": 429,
-    "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoYAAsAPvVkq04qpaQiMAgBUB6JYwCo9B6FKu27c7cVQAD7h0hUiYdKHK/ZhvH05w/eDctTwj7r4oYuwsPpgoiavfH3vqNP/utabgvQz4qtLDqAr35Bu08QVXB9Lfc1EztxLOn94AA="
+    "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADQAwCdASoYAAsAPt1apkyopSOiMAgBEBuJYwCdACHh+baQYtRjh4AA/ZT+gxpGpJ3+pyhmlAZyC/ztwkXHUDhSwSXV1zaUYmTeiOVUEEcNR/3Wz/7/u1y2tDMtEa5aJ7ea/cLN6SWKzIF5ed5jOzw0gAz1ohVAAAA="
   },
   "lv-switchgear-team": {
     "src": "/images/lv-switchgear-team.webp",
     "width": 330,
     "height": 429,
-    "blurDataURL": "data:image/webp;base64,UklGRgoBAABXRUJQVlA4IP4AAABwBgCdASoYAB8APvVur1EqpiQiqAqpUB6JbACsLzc4QMYiLfzPGrkvDDPp3GRHb/o574rYNe3mFXt7qwAAzZe3wZJ2Ose2Fc1WImt6WiKV++MujGjyKyU1mJjPMLxAfwqddlOEr4Ub+v49vbfPDLAhcZScFx5KNUmtf4QGUnBOywUoHyesPJpQuVqsFSBwtt69af4WBsdSFMsOKmaVuBJAcBRKtfaCYx1BSQGIewd1OIqZJf3zhzXK5u2CGiua7vsGNh2CWhuhK/djkuHeo5ejY7ZFJ/VVNCgicpeF4dI/h3u6EtYbcZLKCFqe5RyvMHaMtD9/W48UFGXpaAAAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRhoBAABXRUJQVlA4IA4BAABwBgCdASoYAB8APt1iqk+opaOiKAqpEBuJbACdMoR8CdCgbGa6e/Xo4O+/f2R8bnenBaot9xVTIp5Nr+AAzcRqR2ZJCekS4qsQYKWHUn3XpmNJ5ELFKoqcGRvS5KzceYorgBtoLyKDgQjcxDf9bcgPQbxe65sxY60ehST11139mLXTDQVFIuaQUUsqNfY9YeTKHyaVblEFlmXbCApIAwWiF/PotdjicPsn5qxxjAOuh8/ycAvGeIF0jMvRSAvhP0TDFnyfu5GP+SLWXgljujGGAsbuiDwmQ3jCbSWpIMNdNUiZM0sRc7Jk+VY0IC4FabJ2pAn9g6i1/XQuprdKaVh5rubOkkn3Zn8Vw7sAAAA="
   },
   "overhead-line-pole": {
     "src": "/images/overhead-line-pole.webp",
     "width": 780,
     "height": 1040,
-    "blurDataURL": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACwBACdASoYACAAPvVmrk6qpaSiKA1RUB6JaACdMtpGzVxB4dhINfmBr2Vid2OAAP4UXRH4EDoOac4OkMld1ViKL/V3tjjwMYXxFDui1OgjhPEYIQ5e3JYJk6IQ0JqL/eRgHjfISDvH0noztAeTtC/7LCDKrrWCk+cwg81p2FJOIuBLvYwDYUj8alAAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBACdASoYACAAPt1cqUyopSQiKA1REBuJaACdM2QGeuuNOIuve5jbjAD+cZeikf7rtlpkmTxiMst3U1Gt6Iuv87ertzBj4voVp7arFzlcO9tqv4ZN99hWM3zGOI0hd6WUHgvZBZ+8dEwrwKBa0NNC9xY3YjQ2lV35zjElGSsTn7hT8LLHgh2fjbG6vkTYKgAAAA=="
   },
   "overhead-line-linemen": {
     "src": "/images/overhead-line-linemen.webp",
     "width": 780,
     "height": 1040,
-    "blurDataURL": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAABwBgCdASoYACAAPvVorE8qpiQiKA1RUB6JbACdMuN5n7NbgBGtF/OIdeJGUtwBGthgvUJtiDDqUJRNLEAA/m9Vk/7FY4OfYtPckoCXD2SI7D2/eaAE/Ou2KHY/Fh4RQfk3Tl95jmC27M/gj4S1yOIuFAddL9S/oUVNfhDrV4jwvvOFq2H8OmYYDE2BOlQgFbl1kASn2K3ZJcsebNUlCa6xM54w0s0cH6aIoadhonkDCMd2Gn/URIEI1sP0gpOAN2PM0xY51sl++svthqjMLMuDOFatMwFt4BxOAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAAAwBgCdASoYACAAPt1eqE2opSOiKA1REBuJbACdMuN1B67bg4zMFYkDgok7pn2tSYatIh/wkynHO7EAAP6dljeA8H1QxnJDUmvaHGxm/KXQCfSW+FIF0aNL3ut9ls/0qAwONX2Omgek5kYWD/KESnbzlhYhwA9bz/ST3WxBVRfzUa5kcWwkX3/57/o97r7Fl1LAI4pGAUutMQ7IChrdY+sA87zVAanKxxcwhWs56bQS0efmG8S+Np63tyscc85qa9zuYFo2Nnyck90aJOS3ouDcBiWFn1sxUY5b3rpaqqLhgPZDi3y5W9h00oUaOywA"
   },
   "overhead-line-ladder": {
     "src": "/images/overhead-line-ladder.webp",
     "width": 780,
     "height": 1040,
-    "blurDataURL": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABwBQCdASoYACAAPvVqr1EqpaQiqAqpUB6JagCxHxs6ALhCBcb/BE4Ow918wlgVr0D1dV1AAP6exT1P+Y97gXkoWCMb1IPEBwPTakWOdB+/Y//BBd9BLb56+fR/dHi6IybvZU77/lx9vJoNL++HRw3NUGzh4Vd6JpngKMmAjB8HL42e6ubrlbZQLroS9NsKzOpUmZK9YxkQkQKiXMn86C2mW9zQnPy9ThWR9vMmOO6xAzgAAAA="
+    "blurDataURL": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAADQBACdASoYACAAPt1gqk8opSOiKAqpEBuJagC7L2uEirEk4LW/o+bjjOD3PaRoiAD+ud1lcQeLaOZdtR5LcwVkMnjDAem4/P2oIXLFYD//G8e1m1ufKUs6H9bbRdqc8WaD+W227Jrq8b6P/R1/CTuaLy4+crngeOAOQ8zAYpG31W01+tCHKB8hoQueTZ5AC6uvjW3AaQw3LFB+JL+yXc15KpINdydW5/9Y/5wwodqVB6pkOn3P/uA4CXb8/AAA"
   },
   "solar-inverter-wall": {
     "src": "/images/solar-inverter-wall.webp",
     "width": 1600,
     "height": 738,
-    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABwAwCdASoYAAsAPvVkqk4qpaOiMAgBUB6JZwAAUQHfqa0uCmAA/siRjQSKpIf+gTWfn88YVFB8AkSvBeYppCryr648N9zOtutqRorFj3xx9LQI4VKPngAA"
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQAwCdASoYAAsAPt1apkyopSOiMAgBEBuJZwAAFwqryP6j+AD+1vBOVTN0vGDSEF64yLSvNz+KeQd0rbDSEz2cnlopbu0xL5Y4+f+z2Od2Rk04g1rrg9cArpL+XAQAAAA="
   },
   "battery-rack": {
     "src": "/images/battery-rack.webp",
     "width": 738,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRswBAABXRUJQVlA4IMABAABQCACdASoYADQAPvVoqFAqpaOirBqsyVAeiWUA0hlHGBcFEbbLJ0nbP49mstYLEzE1mwNjJmZ1MyCf7VYhv6Q0K0PulLCKC2HYiigA/sEfbJmDrmUmSGqPoDqDX1cYot5tvnG8TCW+q6/LoeqpTSWLhnusMwBTG22f+PRUOETTog7Xk+sWj8shngEpCKW2RY6A15oyVHgB2855tP5+eLXhuXQb5Akbo6XgFrafF4GDDJztIvFFKH3sIJOPYfMoBOUqvaLgYeji6v3GRJmYI0di6Zg4ez8XVS0lNdgNMgpA/vPXKWs//S29gfc1O8CuNPOfuuyXETSXG/bEeMjh/mQGlJbhBpmvDjNmQdVyckaZQpQdKRBeNzH3dtlMmtuhtqs8SHLi9m2p6HFC3g1dBx2e0xxwxYalriMAEspiK0QA74uIbkJNkNC7s2JUyqVE3b3UOhuK4uBgzjCUpF6CZDcUr+1pcEuQhP0KcDC4IdARK80EMmGPKE2hYv4ZWn7DzL+vDK9xGp2clz1vzFUHr8gi9ZBP0EtJbnQaGkOsxubYMcpnlaBYEBAbVMLoNtzinSsYalaT0nwJPeG478VSgAAA"
+    "blurDataURL": "data:image/webp;base64,UklGRvwBAABXRUJQVlA4IPABAAAwCgCdASoYADQAPt1epE4opKMiLBqsyRAbiWUA0d0LunVus5eQpygR2vpt1GldDdQq0dbbxI9T3P0dsDGL54y+RBSawGZCE9nOj6IKmFdZQlt2z8e/+aBV5QAA/tF8X1SKOs0bx9FVAM2a4nGN8Mr18KZdkAFDP6+Ck9Ej9H71xjn2K8wwBtn5QcCqV1CPHVAzQYXvVJbSOxePrhTa4JJOiqUS4FQnqwb9QTYQF5jLjdZpj+jW/H4mQiqZRhl3127d4MUDYBh80XAky5Gb7TUR8zrh7zgK58e4DBERb2fKkE1ahOrR2U2iLCRs1o+LvQ6o6lZ8INBDOv8ylW5myhqi35G2Kn5GCZ7LtLbEnJ2fztm62Db0d/AdF79UlCUieXvFo+CvRsS6pHXkNI9H7sQny7ccIrZH8MyizUOcnMLqW6M1im7BIlzOZxsSH2Opjjhiw1LW2oLQ7ArSJ9OGjMeivN4FUG1wsAxuUX1ALm7k0u2Ud5GOIEkvwtk5E3UA2dBUiDkue+1o/WRVo7xTcy7UKtHBYYCDckMt1Shdx7G6t800EdAIl0xxcLiZ4UFqDgS9x4hpqDT0dPE159MQWVma6VVrPWW5T5n43Yr8E98Wgf5WMuqklVSPBZWdCzdmFcT+tQIx7toUbcCDzwapxAAA"
   },
   "hybrid-inverter-battery": {
     "src": "/images/hybrid-inverter-battery.webp",
     "width": 900,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABwBgCdASoYACsAPvVyrFGqpyQiqrgKAVAeiWcAzjhlkZ4eq7vhkjwrozgHh8Wub2juVa0EZcAFk3Bj0AAA/u1fk+WItNnkofgnmPivBYBjhqTdfplyBqB02Rknfwn6cAYTgmxf7xLXS3o6MsqQmoM2umQIZ5jnPkXZpgRVXbnwMNQkwBITm4KME2gFJ/dVf8xQAAAA"
+    "blurDataURL": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAACQBgCdASoYACsAPt1oqE+opiOiKrgKARAbiWcAzUhlkDxoT/RnyRCxMXZSLUmCMNbJbRYFPGPS8Utr/V8AAP7x32aTJWDK3bVg0RNTWDYHiaw6zIaMPYIU0N3+ttnNjFLhXJnJmuIZG9Jiby+P2XgU79elLnMHQKW+CJW7oYk8wL3FsL7V/XHxzswrQpocXo3w42H7q1ep2bMNDIAgAAAA"
   },
   "inverter-display": {
     "src": "/images/inverter-display.webp",
     "width": 900,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACwBQCdASoYACsAPvFkrk4ppaSiMBqqqTAeCWIAyNQ6fUBj3qGyKYgT8ERoxA0mxfMNacAy2EAA/vDJkqKH+W1QqXaw+8oDBjZzvJ+hqARrenrKuoLnHUcADXjbpD6sgOI4e8zVIDvE4rPGMLsSD42ttqrfmuQPOssCzEo2ivXGL7Agw/F8srEgWQAAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwBQCdASoYACsAPt1aqUyopSQiMBqqqRAbiWIAxnw6fRjU5xApbQYmJwIRl5JSht6Ii/obl9zvgAD+8q1NCg9vgnIWgPfPfr/CZg0Uwm7bl8lviXYwTtXpWYFW9w11Ub+iT7osk3hajRrZNjxfcgu4kH8ftdErMIMLFCmbZoB0f12LQ5/m4aDE3sUoPZU0bmLeTrAv46zfq8AA"
   },
   "inverter-clamp-meter": {
     "src": "/images/inverter-clamp-meter.webp",
     "width": 1200,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABQBQCdASoYACAAPvVmqk4qpaOiMAgBUB6JZQDA3B51rGqesI4Cimq5e8WJ/z/IFpmqWgAA9qqTBjru8u7Yqzx8G/I4bX3L4jcNDdUHRvraMUU7xftYWzcNyL2ICzJOZnu1lIoOYu3nWyWe66iU3joz9UOK7OM2G9d0cLW7kNBAiUlFsSYCnY47Ylt4Z1EEQknC+a27h6uA91HAJH1AAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACQBQCdASoYACAAPt1cpkyopSOiMAgBEBuJZQCxHw6C/GQ7NO7DXFNokQseeu1Sdm3zjB8gAAD8JHJHX7u91z2kwLllHHIwFSBr+dGpMr0Qmf36i0t0ALA53DjqHTgXvIkjbam+C7qp59upDtL7eZeqHfPTi5Glxjh0qcIDWMkS2P8wXuNo7WjTStWSR6HZB5jNBGEup0FUzc9UmRDK4N2n/EIyCpMCC4oGgAAA"
   },
   "technician-battery-rack": {
     "src": "/images/technician-battery-rack.webp",
     "width": 1200,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRiABAABXRUJQVlA4IBQBAADwBQCdASoYACAAPvVssVCqpiSiqAqpUB6JZQDLpzBQYJnwk+r02xJcfpHeUMyFH8uKMC5dpAQ1MAD+Vgf27BN27ESb0rPwu6T0Tsg/dEhhRoRrImx/vDreItPzi4RxMadMxhuORgn8rN5WGTQmvJMRf0WGyjpZo6JJ332Jn3IlHtVR7GXu8kfxU+X69dI9mGPV/5RhsOTBHrBNXf1Z3sTtbHxEOZ0/PTcbTwYCF4E8GjJ7kfSDqM8pMwedAcKU43k/fCGJ2NHjhta97SUseh0YwOMro1RtHNWoUYz0kkL6Pi1WHuaShRcJmYI/sJf+6tfDUp4XGpb3xMSElIHO6ZoAfvxBDoyLqwegVdOclPARFgfXwgA="
+    "blurDataURL": "data:image/webp;base64,UklGRjABAABXRUJQVlA4ICQBAADQBQCdASoYACAAPt1irE8opaSiKAqpEBuJZQAIEC6Ma1zqmJnAvvr8oBXJr/gXltNoVebebJ6gAP6OL/0Mfby+Sy90x3BLgNJbq2O5kKOAQMWhWAxeH2+GjOksn1cZaPkNEF93vCJ5kBHlYc9aqokepSYlM57DuQU5pIYL+SYSQBAobRatrMAfX20bZb8hfXPuz0+N+B6k1fUEa9QgamIS3GUXnb6XfKyCOYJk0TzlFysUV3SSP0KLettF5oVM/A5hmm3dtD4gQVacUG7QE+VL2gayoM3COlLrPqjAOAnveJHR9DCWTyc8A3anNC5XvHKPBewmidfK0QfBPXTzV9+G/gi+Kld/1H8vAYrfLLThslNvi+6+s/UfZ6SsuQ3rQKh+AAAA"
   },
   "electrician-distribution-board": {
     "src": "/images/electrician-distribution-board.webp",
     "width": 900,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRmIBAABXRUJQVlA4IFYBAACwBwCdASoYACsAPvVqrU+qpaQiJW5hUB6JaACdMtrGkpFBXG4HNOzEcb3WaRgiQCxLX2Ifn4uRgGaNdrGbOSNwPevq6c2AAP7GqLma0z9UKNFHaNWH/kBFmtdKmc73uWTQhgXvd28MdbBQxO9oXWreHrkmtacYy2ItK+mODdusrcrU3NLeJKJIEBFZvCkFtV8NkWhUMNkojnB1ElHQsI/eplRufATNPWuMBEUlmgQtqV8w7xQ3AMlwvkOjPKp3dWQXTNc5ldTmhg9yuDnx9MvAYhLNkf5cZzdhHky8uopmqoT3bGW8Y79v8AroqeRbtlMy5Vx81tCPKSz43bz+OMMZGD8DNWa1OBaokrLyt5iHADDUB27TjuLxdAByWtiSjxs1hAKUIcldkkLPwfRrNvDI97NHQF4A2GUcc8/O/7TvQrenRFNWYGYP3fJYk+P7l3iQeG5QAAA="
+    "blurDataURL": "data:image/webp;base64,UklGRoQBAABXRUJQVlA4IHgBAABwCACdASoYACsAPt1gqE4opaOiJW5hEBuJaACsMxs/hdFhSo3tDFnuLoEmk+p6LMczjuPFyxijPvWdDc8FOoBhr6molyY+psKVKmJAAP7Vlt0lqoBLVmS46pCkPsTmCNcxaBlLQDuwsib1QA1rKFYMhdNC/7KVSkLNybPrRkj9NAyqYN7jL8a5hP+Gf7w3jCu7DRHhvT6oCGqMJEd5Y1XndDCLSMaNjL//lObBKF3lcn7lU0UB9Jh4nHFUzr8a8UdBYUM/TGB9ZpvzJToEkP+quigDfIHfBG+vk40voxTGrN3sKwY3apTOJTHmcWE68eYhTFPHx2WKisNGDAv/PbZQqn3U/GFQ/eu0J8kdvAQRjrOL7ew0RiQte3g+w+3wYev5HZqGAZTOEzQK7PKMOsWI5GaoHv8xGZj0RxaGvTjibiZwgAwhTMROFSzw01uV7deiSZ7h6K5OfxqKG/sgDVrZDxyWtJfdsoSVe5wMP5mZEG9e/mbLgAAA"
   },
   "distribution-boards-industrial": {
     "src": "/images/distribution-boards-industrial.webp",
     "width": 900,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAABwBgCdASoYACsAPtleok4oJaMiOrmYAQAbCWUAw+iBlsIt329uKokQDiOBOP7rh1ZKxFJPsQ3ZrzR39AAA/vpzVwb0CZvHyPLkli5iux0fBODmVJSJwSQ3T/F3i+FDfn7U9R5ws92zTaIuOPQd2jsmWGJyoID5CseVdk2mUbyDF99K+KAsEhWgEdPeoCmI2DIiqPuYKWkSFwZnaLyiS1p0T1Bvuzkak7WlHGFNTuQhxqrIC/98OysqqTclTipDQJ7rf9KZbknGbyU7lrPSwXPmQM35JkAA"
+    "blurDataURL": "data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAABwBgCdASoYACsAPsFUnkynpSKiOrmYAPAYCWUAwgiBinHG6Meu8jmo0V+mwJPmgkGEVxYoTYrFWHOcWwAA/vr8mhzHg2HkXCidSx5x17GsVXJcQ25OWihzs0rttV7ZAyEPoli2WVVIpSqfl5awwA6sKcopwVkGjmJcUxk066e5Rb1OOakeCuXm8fXR9Qz2CSy/xRkKp/vtOtVFkEoP+/F/O+tvKyA3yI0y5SR3rcfsHTnKWjyofgTXyg336yEONJOO+I09Ew2YaDXuFM1jMvr39QXhM41Y/QfLhRd17gz4vGLzAWAAAA=="
   },
   "switchboard-rewiring": {
     "src": "/images/switchboard-rewiring.webp",
     "width": 863,
     "height": 1280,
-    "blurDataURL": "data:image/webp;base64,UklGRv4AAABXRUJQVlA4IPIAAABQBgCdASoYACQAPvVwrlEqpqQiqqgBUB6JZgCxH5OCPUgnEO1NmcS0OEdMfW7KQ5kibivYlQdzUQnOAAD9T5hUJ6Z0zfsvbVPegZNK4uVnzcSB8H5mhqeRUUZzg35EbulnVKzeIzMnZsKR/x07TRhz1+qoTIDH7EzgV1koOtpJbqlyzVmPh33reK8AxBn7PgeFnB6Heu6cZctmByvRZHEJbKv/JJgHhrDCiUqJAty2EyHugKZARI+4bA44sUwsrydvVNN/UQkblAqDsaCIRFNsD02VINbELoGUw92+AGHF4FFgBwd6hygfNV1kEYc2CgAAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRh4BAABXRUJQVlA4IBIBAABwBgCdASoYACQAPt1mqk+opaOiKqgBEBuJZgCsM08V0AtncaP1GYNygzS4IExhm3r8cC63i1Hoaw8v8yAA/jQxbLkhtls2FveL6VxwfLwskPbBnQ18tPfZgdH39IAc+6HE4pHRA2j5jDQlDP4OsN9WdNVCmQmE3ixoWBwUC+G0CcdPXfdVrkrUZIJJ4o7KO4S16z0E+pSzou/+JPH+gsX0tnM7dO7Pmb5rZedX6nEo1xnaY8hbAo5qdVAX3iHcko0scFHMWBj1hq13pi+ENUpTxUQbsOIugMLlk8EMFBMXGOJSO19ZD+0MHEyFfNB1xD4/8d8YsME/H5atdBbG1jNgIUHNUJMIWhKUDjl9MkWgAAAA"
   },
   "industrial-workshop-installation": {
     "src": "/images/industrial-workshop-installation.webp",
     "width": 1200,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAAAwBQCdASoYACAAPvVysVMqpqSiqAgBUB6JYwC2yBEYyDPRKIxQ8RLODNseL/b11YtDAAD+gpAJvnT893ywbXrCVfGdCoAmdXFI6cjJOF+qEqWg745Y36Bo7QebVjFk6J0WGBuP8VD5TlHcea02NMyUEeSn7RaVrjQTA4Y/NN4tirtDbE2lpHTyxxqO66+jvkBqXqsgldcuo3lq7rksvNbL3F9MqJOEDqEam5udVDv9BvakQ5xqGQg0dLwT8Pnz1VVvLr/ieAA="
+    "blurDataURL": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAACQBQCdASoYACAAPt1orFEopaQiqAgBEBuJYwCdBXgIIAJhGska/KMCGagHmygzSTm50wLh+AD+gpAJvoEwZQAbLK/8DhJYWBeE/4tOoYctUnW4XG/0vAxWWIVaInSlRp7n5w05TmZ96APmkvuYcfsdj19xjj2uL8X8m5VK9g/PtA1l5x1VUw/kjrJpF9WaM2hrRd1SQAHGu+Ep+3Tv/tNIUqRH2ewZxW82HNYPoC0Q2ZWMjXNaAhisc7MoXGyI/euGQuPUj2MWCOstWhWUd5l3a0pngAAA"
   },
   "cable-trench": {
     "src": "/images/cable-trench.webp",
     "width": 1200,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAABQBQCdASoYACAAPvVysFKqpqSiqAgBUB6JQBVL5cEUG7MVUYGESm7qJzdPz1XEu+Ax94AA/mgy32awtidpdWJqMgUJzfwMU33Xkhkm8LYIBcGfnyBmtYML91TWi4CGU4+v66lG92wdKQIuZJitEg+ebfJlIkg0VeEGMbiK4xzcBYAr0MJHCcEAhYR3Q0lMu+gbXqBPqITZkywgMipaPxGzJUwuelqnrJpEjRjZjqnBwo/0vxfygp7r4y8j/sCZx66AqkYS828+AAAA"
+    "blurDataURL": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAADQBQCdASoYACAAPt1mq1CopSOiqAgBEBuJQBOmWoBrAvAyBL3FQahC49KOGA1ZKI/1QnSHvBMAAP6ZLvbbqxeEFmcWXRA9mn2Z+SHKeqtndbMMP3L4ECzoH+EQ/zdan80Pk7QMJYxaretX8+QiIVjrxRoJynuWWJNYkHb7no0hp/J2ZxDf35V/BG6px2Q+HS9FsWgHMS3gVSAPi8eLDSpaE+vidd0lyoeCceYFLGGkEmCJskliFrY31J9WusrtYx+4JgyRn9+0BuTeAp68bRGxXIhT9Alkbnb4iCMwAAA="
   },
   "cable-trench-workers": {
     "src": "/images/cable-trench-workers.webp",
     "width": 1200,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACQBQCdASoYACAAPvVqsFEqpaSiqAqpUB6JZACw7dzuerUIlAdNEQfAoiuWSqOPr8q4owBzOgD+5J3l7grUesrtf9OvSjheXDcZguGjDOueHuCWepx9x9JLxLInG9TjbjZFPbXCtyq3ipBVzv+BUyOzg722gupPQw2M+GSs1TgKHT3faVUAc851bVqYIpMP7V6cQIucswd/fTkrBMCxXyHlIeRUhE/2P2J9gA1oA48gBYMi7NhexFOy7BqV8EXuErFE2BO8tesHU/UZT6t7GFddyII7S41olGAAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRv4AAABXRUJQVlA4IPIAAACwBQCdASoYACAAPt1gq08opSQiKAqpEBuJZACxHvIvVo2PdW9Oawf4AFX4oulmNlZcOKACZAAA/ulzZ1TgXYKLv46Bb2Yn1VolTjATz/CfdLzSSqRHEODHoqYan5MDILx/xLEa7Pyn6Sgg3QpEF6XA3XtkgJrsmQMW7fPYEv9VKjXIOETgJhdw6pFKYWVONxneCkmECbud7pMv3Yu33QnPuIEWFz0tK9OJvHso12D6ZiB6P2r3AjlkDgLr78ZA3IijqaPchUXw7LTkG81103hD6nhF1HWB9A+gc3ZFb3YwVwIh7BbkwmHa1sF6XMrIcAQAAA=="
   },
   "kiosk-installation": {
     "src": "/images/kiosk-installation.webp",
     "width": 900,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRloBAABXRUJQVlA4IE4BAABwBwCdASoYACsAPvV2rlOqpyOipWmZUB6JbACsMsptddX/5sSIAKROfPwsQZ9m1y34KWj8TiDO8s0Ld/aDxO/GD1rQAAD+8NaNoIaAVEV9IwI4TeiShj/u+7AM3KiL7t7GC3bD/LkvktC5zXh1XX0JDVHAyVVR357W0YVqwczwb3jF3AKKkdh5n9H139eAuuwSwzshdpCKE/M/NKSyE9YgBNAxW+SZlhAFPPCreCYQVNEZ09zD8eB7a/uqT11PrbnWAvyvAf+krWnGqNARxYs7QVKO+CIp+LCGp3XU5UeosGAeSs+Nj7WtfrMgi+fcZAu3weSF6wvx8UZaEiyz4vKxgM657NQoeylFAfZ2iNbuAVqSeK3Np7zRXRDBusCXFR/uiKHJdUA6w7YraJ4hhRvoWWvQEvUum4voXPC7FFbrxRwefS9ua5H0fgA3dwAA"
+    "blurDataURL": "data:image/webp;base64,UklGRm4BAABXRUJQVlA4IGIBAACQBwCdASoYACsAPt1qqVGopaOipWmZEBuJbACdMwN3yKBzxBeC5Edix1IHXBd3EETE1j2Ja5sodkqr++VTA3W98ExeXQAA/vQsnk6gdbFF791Z4V99ADK12WG4OLPMTE1ZdmwoNp9vGcRT8+fX6fHnEue/LikrxqgabSTTf27XYOFQrMYBzYwpPVaYaO1F9I4vcfGNFPMejHnavbqgJUFBbLKAcLrBzzks1M3LnuWtdHU1/Q8O/pNVbqnWvfMWM991q3P7yCGJUkb19IXLmvyn9vu4iH5z+HZfAuhPeTaTrxaFKKNWZdFA/UChwCr7OfR7P/9mKBxieERwwZdZOqskC6hnsKa4PlEEVTeS3KoisO/JvHIgIDKeFB51HLVGNl1bWx1hMOue47PTPTW3Byaz5p/OcpP/x6DEN4qgggevDKlVFejp3QAG+05nuc9o/PRaOdB/ZVZUW7bRRbvQvswR4AA="
   }
 }

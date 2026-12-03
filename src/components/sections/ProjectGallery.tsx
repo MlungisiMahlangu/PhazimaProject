@@ -64,6 +64,7 @@ export function ProjectGallery() {
             aria-label={`Open photograph: ${project.caption}`}
           >
             <Image
+              quality={90}
               src={project.image.src}
               alt={project.alt}
               width={project.image.width}
@@ -141,6 +142,7 @@ export function ProjectGallery() {
 
               {active ? (
                 <Image
+                  quality={90}
                   src={active.image.src}
                   alt={active.alt}
                   width={active.image.width}

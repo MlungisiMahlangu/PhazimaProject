@@ -36,6 +36,7 @@ export function ProjectShowcase() {
                 >
                   <div className="relative aspect-4/3 overflow-hidden">
                     <Image
+                      quality={90}
                       src={project.image.src}
                       alt={project.alt}
                       width={project.image.width}

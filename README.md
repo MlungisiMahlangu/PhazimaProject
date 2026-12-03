@@ -95,9 +95,9 @@ Most copy lives in typed data files, not in JSX.
 
 In `src/data/site.ts`:
 
-- `SHOW_REGISTRATIONS` / `REGISTRATION_LINE` gate the single ECB/ECA credit line.
+- `SHOW_REGISTRATIONS` / `REGISTRATION_LINE` gate the single ECA credit line.
 - `mission` and `vision` render only when given copy — they are intentionally blank.
-- `websiteBy` / `websiteByHref` drive the footer credit link (WEB-IN).
+- `websiteByPrefix` / `websiteByName` / `websiteByHref` drive the footer credit link (WEB-IN).
 - `ABOUT_IMAGE` points at the home About-band photo. Swap its `id` for a real team photo
   once one is available; the current photo is the only AI-generated image on the site.
 - Registration and VAT numbers, fax and founding year are deliberately not displayed.

@@ -54,6 +54,8 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* Guards against sub-pixel horizontal bleed without breaking sticky. */
+    overflow-x: clip;
   }
 
   body {
@@ -165,6 +167,40 @@
   /* Angled dark panel on the right of the header. */
   .header-panel {
     clip-path: polygon(2.25rem 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* Navy scrim over the hero photo — keeps the text dark-side readable
+     while leaving the right of the scene at full brightness. */
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-ink-950) 70%, transparent) 0%,
+      color-mix(in srgb, var(--color-ink-950) 48%, transparent) 42%,
+      color-mix(in srgb, var(--color-ink-950) 88%, transparent) 100%
+    );
+  }
+
+  @media (min-width: 768px) {
+    .hero-scrim {
+      background:
+        linear-gradient(
+          90deg,
+          var(--color-ink-950) 0%,
+          color-mix(in srgb, var(--color-ink-950) 86%, transparent) 34%,
+          color-mix(in srgb, var(--color-ink-950) 58%, transparent) 52%,
+          color-mix(in srgb, var(--color-ink-950) 30%, transparent) 68%,
+          color-mix(in srgb, var(--color-ink-950) 8%, transparent) 84%,
+          transparent 94%
+        ),
+        linear-gradient(
+          180deg,
+          color-mix(in srgb, var(--color-ink-950) 20%, transparent) 0%,
+          transparent 40%,
+          color-mix(in srgb, var(--color-ink-950) 45%, transparent) 100%
+        );
+    }
   }
 
   .hero-corner {

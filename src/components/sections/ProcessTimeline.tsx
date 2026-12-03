@@ -21,6 +21,7 @@ export function ProcessTimeline() {
             <Reveal className="mt-8">
               <div className="relative aspect-4/3 overflow-hidden rounded-2xl">
                 <Image
+                  quality={90}
                   src={image.src}
                   alt="Electrician working at an orange distribution board"
                   fill

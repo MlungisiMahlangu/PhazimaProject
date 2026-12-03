@@ -9,12 +9,10 @@ import { cn } from "@/lib/utils";
 export function ServiceCard({
   service,
   className,
-  priority = false,
   wide = false,
 }: {
   service: Service;
   className?: string;
-  priority?: boolean;
   wide?: boolean;
 }) {
   const Icon = serviceIcons[service.slug];
@@ -36,10 +34,10 @@ export function ServiceCard({
         )}
       >
         <Image
+          quality={90}
           src={image.src}
           alt={service.title}
           fill
-          priority={priority}
           sizes={wide ? "(min-width: 1280px) 40vw, (min-width: 768px) 45vw, 92vw" : "(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 92vw"}
           placeholder="blur"
           blurDataURL={image.blurDataURL}

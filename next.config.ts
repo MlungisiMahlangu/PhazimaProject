@@ -34,6 +34,11 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 90],
+    // Source photos top out at 2048px — skip the 3840 upscale tier.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
+    // Filenames are content-stable, so optimized variants can cache for a year.
+    minimumCacheTTL: 31536000,
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

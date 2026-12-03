@@ -22,6 +22,7 @@ export function AboutBand() {
         <Reveal>
           <div className="about-clip relative aspect-4/3 w-full overflow-hidden rounded-2xl sm:aspect-video lg:aspect-4/3">
             <Image
+              quality={90}
               src={image.src}
               alt={ABOUT_IMAGE.alt}
               fill

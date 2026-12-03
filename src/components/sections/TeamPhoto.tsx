@@ -13,6 +13,7 @@ export function TeamPhoto() {
   return (
     <figure className="mt-8 overflow-hidden rounded-2xl border border-mist-200">
       <Image
+        quality={90}
         src={image.src}
         alt="The Phazima Electrical Projects team"
         width={image.width}

@@ -69,12 +69,7 @@ export default function ServicesPage() {
                   delay={Math.min(index * 0.04, 0.24)}
                   className={wide ? "xl:col-span-3" : undefined}
                 >
-                  <ServiceCard
-                    service={service}
-                    className="h-full"
-                    priority={index < 3}
-                    wide={wide}
-                  />
+                  <ServiceCard service={service} className="h-full" wide={wide} />
                 </Reveal>
               );
             })}

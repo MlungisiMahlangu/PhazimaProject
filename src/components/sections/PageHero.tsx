@@ -66,10 +66,11 @@ export function PageHero({
   return (
     <section className="relative isolate overflow-hidden bg-ink-950 text-white">
       <Image
+        quality={90}
         src={image.src}
         alt={imageAlt}
         fill
-        priority
+        preload
         sizes="100vw"
         placeholder="blur"
         blurDataURL={image.blurDataURL}

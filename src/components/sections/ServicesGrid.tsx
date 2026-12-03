@@ -66,7 +66,7 @@ export function ServicesGrid() {
             href="/services"
             className="inline-flex items-center gap-1.5 text-sm font-bold text-ink-900 underline decoration-safety-500 decoration-2 underline-offset-4 hover:text-safety-700"
           >
-            See all ten services
+            See all services
             <ArrowUpRight className="h-4 w-4" aria-hidden />
           </Link>
         </Reveal>

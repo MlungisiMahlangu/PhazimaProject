@@ -19,4 +19,4 @@ export function getImageOrNull(id: string): SiteImage | null {
   return images[id] ?? null;
 }
 
-export const heroImage = getImage("substation-sunset-hero");
+export const heroImage = getImage("substation-golden-hour");

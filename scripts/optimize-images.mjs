@@ -14,17 +14,18 @@ const map = [
     file: "Electrician Servicing Industrial Control Panel.png",
     slug: "about-electrician-control-panel",
     maxWidth: 1800,
-    quality: 82,
   },
   {
     file: "Sunset Substation with Dark Sky Space.png",
     slug: "substation-sunset-hero",
     maxWidth: 2048,
+    quality: 92,
   },
   {
     file: "Golden Hour Power Substation.png",
     slug: "substation-golden-hour",
     maxWidth: 2048,
+    quality: 92,
   },
   {
     file: "WhatsApp Image 2026-12-02 at 09.47.17.jpeg",
@@ -55,7 +56,6 @@ const map = [
     file: "p1.png",
     slug: "silent-generator-commercial",
     maxWidth: 412,
-    quality: 82,
   },
   {
     file: "p2.png",
@@ -66,7 +66,6 @@ const map = [
     file: "p3.png",
     slug: "lv-switchgear-team",
     maxWidth: 330,
-    quality: 84,
   },
   {
     file: "WhatsApp Image 2026-12-02 at 09.50.09.jpeg",
@@ -137,13 +136,13 @@ const map = [
     file: "WhatsApp Image 2026-12-02 at 10.10.42.jpeg",
     slug: "cable-trench",
     maxWidth: 1200,
-    quality: 70,
+    quality: 80,
   },
   {
     file: "WhatsApp Image 2026-12-02 at 10.10.42 (1).jpeg",
     slug: "cable-trench-workers",
     maxWidth: 1200,
-    quality: 70,
+    quality: 80,
   },
   {
     file: "WhatsApp Image 2026-12-02 at 10.10.42 (2).jpeg",
@@ -158,18 +157,18 @@ for (const item of map) {
   const sourceDir = item.dir ? path.resolve(item.dir) : defaultSourceDir;
   const input = path.join(sourceDir, item.file);
   const output = path.join(outDir, `${item.slug}.webp`);
-  const quality = item.quality ?? 80;
+  const quality = item.quality ?? 86;
 
   const info = await sharp(input)
     .rotate()
     .resize({ width: item.maxWidth, withoutEnlargement: true })
-    .webp({ quality, effort: 5 })
+    .webp({ quality, effort: 6 })
     .toFile(output);
 
   const blurBuffer = await sharp(input)
     .rotate()
     .resize({ width: 24 })
-    .webp({ quality: 38 })
+    .webp({ quality: 45 })
     .toBuffer();
 
   manifest[item.slug] = {

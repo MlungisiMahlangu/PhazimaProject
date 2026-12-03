@@ -1,5 +1,3 @@
-import { services } from "@/data/services";
-
 /**
  * Single source of truth for business details shown across the site.
  * Owner: “Phazima” Janjie Mahlangu
@@ -12,7 +10,6 @@ import { services } from "@/data/services";
  *   fax: "086 578 7264"
  *   registeredSince: 2005
  *   registrations: [
- *     "Registered with the Electrical Contracting Board (ECB)",
  *     "Registered with the Electrical Contractors' Association (ECA)",
  *   ]
  */
@@ -53,7 +50,8 @@ export const site = {
   mapDirections:
     "https://www.google.com/maps/dir/?api=1&destination=25D+Outeniqua+Avenue%2C+Modder+East%2C+Springs%2C+1560",
   quoteServiceParam: "service",
-  websiteBy: "Website made by WEB-IN",
+  websiteByPrefix: "Built by",
+  websiteByName: "WEB-IN",
   websiteByHref: "https://www.web-in.co.za",
 } as const;
 
@@ -62,7 +60,7 @@ export const OFFERS_DOMESTIC = false;
 
 /** One modest registration line on About and in the footer. */
 export const SHOW_REGISTRATIONS = true;
-export const REGISTRATION_LINE = "Registered with the ECB & ECA";
+export const REGISTRATION_LINE = "Registered with the ECA";
 
 /**
  * Optional Mission & Vision copy. Render only when non-empty.
@@ -81,19 +79,12 @@ export const ABOUT_IMAGE = {
   alt: "Electrician servicing an industrial control panel in a plant.",
 } as const;
 
-export type NavItem = { label: string; href: string; children?: NavItem[] };
+export type NavItem = { label: string; href: string };
 
 export const nav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  {
-    label: "Services",
-    href: "/services",
-    children: services.map((service) => ({
-      label: service.navTitle,
-      href: `/services/${service.slug}`,
-    })),
-  },
+  { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
   { label: "Contact Us", href: "/contact" },
 ];

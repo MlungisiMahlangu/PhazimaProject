@@ -14,7 +14,7 @@ export function Logo({ onDark = false, className, markClassName, href = "/" }: L
     <Link
       href={href}
       aria-label="Phazima Electrical Projects — home"
-      className={cn("group inline-flex items-center gap-3", className)}
+      className={cn("group inline-flex items-center gap-2.5 min-[400px]:gap-3", className)}
     >
       <LogoMark
         onDark={onDark}
@@ -26,7 +26,7 @@ export function Logo({ onDark = false, className, markClassName, href = "/" }: L
       <span className="flex flex-col">
         <span
           className={cn(
-            "font-wordmark text-[1.45rem] leading-none font-extrabold tracking-[0.07em]",
+            "font-wordmark text-[1.3rem] leading-none font-extrabold tracking-[0.07em] min-[400px]:text-[1.45rem]",
             onDark ? "text-[#f2556a]" : "text-phase-red",
           )}
         >
@@ -34,7 +34,7 @@ export function Logo({ onDark = false, className, markClassName, href = "/" }: L
         </span>
         <span
           className={cn(
-            "mt-[5px] text-[0.55rem] leading-none font-semibold tracking-[0.3em] uppercase",
+            "mt-[5px] text-[0.5rem] leading-none font-semibold tracking-[0.3em] uppercase max-[359px]:hidden min-[400px]:text-[0.55rem]",
             onDark ? "text-white/65" : "text-ink-500",
           )}
         >

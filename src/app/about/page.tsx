@@ -221,6 +221,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-2 gap-4">
               <div className="col-span-2 overflow-hidden rounded-2xl">
                 <Image
+                  quality={90}
                   src={technician.src}
                   alt="Technician working inside a battery and inverter enclosure"
                   width={technician.width}
@@ -233,6 +234,7 @@ export default function AboutPage() {
               </div>
               <div className="overflow-hidden rounded-2xl">
                 <Image
+                  quality={90}
                   src={team.src}
                   alt="Electrical team in PPE working on a low-voltage switchgear panel"
                   width={team.width}
@@ -245,6 +247,7 @@ export default function AboutPage() {
               </div>
               <div className="overflow-hidden rounded-2xl">
                 <Image
+                  quality={90}
                   src={board.src}
                   alt="Electrician working at a distribution board"
                   width={board.width}
@@ -266,6 +269,7 @@ export default function AboutPage() {
 
       <section className="relative isolate overflow-hidden bg-ink-900 py-20 text-white lg:py-24">
         <Image
+          quality={90}
           src={complianceImage.src}
           alt=""
           fill

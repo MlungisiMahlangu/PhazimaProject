@@ -27,6 +27,7 @@ export function WhySection() {
             <Reveal className="mt-8">
               <div className="relative overflow-hidden rounded-2xl border border-white/10">
                 <Image
+                  quality={90}
                   src={image.src}
                   alt="Technician working inside a battery and inverter enclosure"
                   width={image.width}

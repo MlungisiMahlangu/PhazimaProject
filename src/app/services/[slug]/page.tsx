@@ -251,6 +251,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 <Reveal key={project.id} delay={index * 0.06}>
                   <figure className="overflow-hidden rounded-2xl border border-mist-200 bg-mist-50">
                     <Image
+                      quality={90}
                       src={project.image.src}
                       alt={project.alt}
                       width={project.image.width}
