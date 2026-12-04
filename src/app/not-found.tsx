@@ -17,7 +17,7 @@ export default function NotFound() {
       <div className="absolute inset-0 grid-lines opacity-25" />
       <div className="absolute -top-24 right-0 h-96 w-96 rounded-full bg-safety-500/10 blur-3xl" />
       <div className="container-page relative">
-        <Logo onDark />
+        <Logo onDark className="h-8 sm:h-12" />
         <p className="mt-12 font-display text-[6rem] leading-none font-bold text-white/[0.08] sm:text-[9rem]">
           404
         </p>

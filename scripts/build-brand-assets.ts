@@ -131,17 +131,16 @@ function tileSvg({
   size,
   radius,
   markSize,
-  onDark = true,
 }: {
   size: number;
   radius: number;
   markSize: number;
-  onDark?: boolean;
 }): string {
   const inset = (size - markSize) / 2;
+  // White tile keeps the black busbar and brown earth of the original card.
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}">
-  <rect width="${size}" height="${size}" rx="${radius}" fill="#0A1B3D"/>
-  ${markMarkup(onDark, { x: inset, y: inset, size: markSize })}
+  <rect width="${size}" height="${size}" rx="${radius}" fill="#FFFFFF"/>
+  ${markMarkup(false, { x: inset, y: inset, size: markSize })}
 </svg>`;
 }
 
@@ -175,7 +174,7 @@ async function main() {
   const markSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${markMarkup(false)}</svg>`;
   await writePng(markSvg, "public/brand/logo-mark.png", 512);
 
-  // App icons: rounded navy tile for "any", full-bleed for maskable.
+  // App icons: rounded white tile for "any", full-bleed for maskable.
   fs.writeFileSync(
     path.join(ROOT, "src/app/icon.svg"),
     `${tileSvg({ size: 64, radius: 14, markSize: 52 })}\n`,

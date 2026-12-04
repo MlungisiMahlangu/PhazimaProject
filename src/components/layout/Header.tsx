@@ -37,15 +37,16 @@ export function Header() {
       <div className="relative">
         <div
           className={cn(
-            "container-page flex items-center justify-between gap-4 transition-all duration-300 max-[399px]:px-4",
+            "container-page flex items-center justify-between gap-3 transition-all duration-300 sm:gap-4 max-[399px]:px-4",
             scrolled ? "h-16" : "h-20",
             "xl:pr-[21rem]",
           )}
         >
           <Logo
+            fluid
             className={cn(
-              "transition-[height] duration-300",
-              scrolled ? "h-10" : "h-11 sm:h-12",
+              "transition-[height] duration-300 sm:flex-none sm:w-auto",
+              scrolled ? "sm:h-10" : "sm:h-12",
             )}
           />
 
@@ -82,7 +83,7 @@ export function Header() {
 
             <a
               href={site.phone.href}
-              className="inline-flex min-h-10 items-center gap-2 rounded-full bg-safety-500 px-4 text-[0.8rem] font-bold text-ink-900 transition-colors hover:bg-safety-400 lg:hidden"
+              className="hidden min-h-10 items-center gap-2 rounded-full bg-safety-500 px-4 text-[0.8rem] font-bold text-ink-900 transition-colors hover:bg-safety-400 sm:inline-flex lg:hidden"
             >
               <Phone className="h-4 w-4" aria-hidden />
               Call
@@ -103,7 +104,7 @@ export function Header() {
                 <Dialog.Content className="menu-panel fixed inset-y-0 right-0 z-[70] flex w-full max-w-sm flex-col overflow-y-auto bg-ink-900 p-6 text-white shadow-2xl">
                   <Dialog.Title className="sr-only">Site menu</Dialog.Title>
                   <div className="flex items-center justify-between">
-                    <Logo onDark className="h-10" />
+                    <Logo onDark className="h-7 sm:h-8" />
                     <Dialog.Close asChild>
                       <button
                         type="button"

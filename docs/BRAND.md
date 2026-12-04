@@ -8,34 +8,35 @@ The logo is a vector recreation of the client's business card. Keep it faithful:
   (straight up) and blue (up-right), each ending in a dot.
 - An earth symbol hangs below the node: a short stem and three bars that get
   shorter. **The stem and bars are brown, not black.**
-- The line, left dot and node are black on light backgrounds and white on navy.
+- The line, left dot and node stay black on every background, including the navy
+  footer, mobile menu, 404 and email header. The full name always sits on the
+  line — never stacked beneath it.
 
 ## Variants
 
-| Variant | Where | Notes |
-| --- | --- | --- |
-| `full` | Header from 640px up, footer, 404 | Name on the line, fan and earth |
-| `compact` | Mobile header, narrow panels | `PHAZIMA` on the line with `ELECTRICAL PROJECTS` beneath |
-| `mark` | Favicons, app icons, tight spots | Node, fan and earth only |
+| Variant | Where                                    | Notes                           |
+| ------- | ---------------------------------------- | ------------------------------- |
+| `full`  | Header, mobile header, menu, footer, 404 | Name on the line, fan and earth |
+| `mark`  | Favicons, app icons, tight spots         | Node, fan and earth only        |
 
-`<Logo />` chooses `full` at `sm` and up and `compact` below. Use
-`variant="full" | "compact" | "mark"` to force one, and pass `className` for size
-(e.g. `className="h-10"`); the SVG width follows the aspect ratio. `onDark` swaps
-to the navy-background palette.
+`<Logo />` renders the `full` lockup everywhere; pass `variant="mark"` for the
+icon. `className` sets the height (the SVG width follows the 8:1 aspect ratio) or
+use `fluid` to fill the available width on phones. `onDark` brightens the name,
+phase colours and earth for navy surfaces; the line stays black.
 
 ## Colour tokens
 
 Defined in `src/components/brand/logo-colors.ts` and mirrored as `--logo-*`
 custom properties in `src/app/globals.css`.
 
-| Token | Light | On navy |
-| --- | --- | --- |
-| Name | `#D7263D` | `#FF5A6E` |
-| Line, left dot, node | `#111111` | `#FFFFFF` |
+| Token                 | Light         | On navy       |
+| --------------------- | ------------- | ------------- |
+| Name                  | `#D7263D`     | `#FF5A6E`     |
+| Line, left dot, node  | `#111111`     | `#111111`     |
 | **Earth stem + bars** | **`#6B4226`** | **`#C99A6B`** |
-| Phase red | `#D7263D` | `#FF5A6E` |
-| Phase yellow | `#F5C518` | `#FFD23F` |
-| Phase blue | `#2F5BEA` | `#6C8CFF` |
+| Phase red             | `#D7263D`     | `#FF5A6E`     |
+| Phase yellow          | `#F5C518`     | `#FFD23F`     |
+| Phase blue            | `#2F5BEA`     | `#6C8CFF`     |
 
 To adjust the earth brown, change `LOGO_EARTH_BROWN` (and `--logo-earth-brown`),
 then run `npm run brand`. Keep the on-navy tan light enough to stay visible on
@@ -45,8 +46,8 @@ then run `npm run brand`. Keep the on-navy tan light enough to stay visible on
 
 - Keep clear space of at least the capital-letter height of the wordmark around
   the lockup on all sides.
-- Minimum heights: `full` 32px, `compact` 36px, `mark` 16px. The header keeps the
-  name's cap height at 12px or more at 320px wide.
+- Minimum heights: `full` 28px, `mark` 16px. On phones the header lockup fills the
+  row so the name stays on the line; keep the name's cap height at 12px or more.
 
 ## Static exports and regeneration
 
@@ -58,7 +59,8 @@ then run `npm run brand`. Keep the on-navy tan light enough to stay visible on
   by the email header, the OG image and JSON-LD.
 - `public/brand/logo-mark.png`.
 - `src/app/icon.svg`, `src/app/apple-icon.png`, `public/icons/icon-192.png`,
-  `icon-512.png` and the maskable `icon-maskable-512.png` on the navy tile.
+  `icon-512.png` and the maskable `icon-maskable-512.png` on a white tile, so the
+  mark keeps the black busbar of the original card.
 - The OG image reads `logo-full-on-dark.png` at build time, so it always matches.
 
 The script converts the wordmark to paths with `fontkit` using the Playfair

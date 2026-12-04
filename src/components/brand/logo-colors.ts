@@ -13,7 +13,7 @@ export const LOGO_NAME = {
 
 export const LOGO_LINE = {
   light: "#111111",
-  dark: "#FFFFFF",
+  dark: "#111111",
 } as const;
 
 /** Earth symbol stem and three bars. The card reads greyish under studio light; the client confirms brown. */

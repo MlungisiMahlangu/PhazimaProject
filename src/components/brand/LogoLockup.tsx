@@ -1,10 +1,6 @@
 import { cn } from "@/lib/utils";
 import { logoPalette } from "@/components/brand/logo-colors";
-import {
-  LOGO_COMPACT,
-  LOGO_FULL,
-  type LockupGeometry,
-} from "@/components/brand/logo-geometry";
+import { LOGO_FULL, type LockupGeometry } from "@/components/brand/logo-geometry";
 
 type LockupProps = {
   onDark?: boolean;
@@ -115,8 +111,4 @@ function LockupSvg({
 
 export function LogoFull(props: LockupProps) {
   return <LockupSvg geometry={LOGO_FULL} {...props} />;
-}
-
-export function LogoCompact(props: LockupProps) {
-  return <LockupSvg geometry={LOGO_COMPACT} {...props} />;
 }

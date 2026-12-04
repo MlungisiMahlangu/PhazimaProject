@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 180" fill="none">
   <title>Phazima Electrical Projects</title>
   <g stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 118H1380" stroke="#FFFFFF" stroke-width="5"/>
+    <path d="M14 118H1380" stroke="#111111" stroke-width="5"/>
     <path d="M1380 127V142" stroke="#C99A6B" stroke-width="5"/>
     <path d="M1349 142H1411" stroke="#C99A6B" stroke-width="5"/>
     <path d="M1359 152H1401" stroke="#C99A6B" stroke-width="5"/>
@@ -10,8 +10,8 @@
     <path d="M1380 118L1380 36" stroke="#FFD23F" stroke-width="5"/>
     <path d="M1380 118L1414 50" stroke="#6C8CFF" stroke-width="5"/>
   </g>
-  <circle cx="14" cy="118" r="6" fill="#FFFFFF"/>
-  <circle cx="1380" cy="118" r="9" fill="#FFFFFF"/>
+  <circle cx="14" cy="118" r="6" fill="#111111"/>
+  <circle cx="1380" cy="118" r="9" fill="#111111"/>
   <circle cx="1346" cy="48" r="7" fill="#FF5A6E"/>
   <circle cx="1380" cy="36" r="7" fill="#FFD23F"/>
   <circle cx="1414" cy="50" r="7" fill="#6C8CFF"/>

@@ -25,7 +25,7 @@ export default function ErrorBoundary({
       <div className="absolute inset-0 grid-lines opacity-25" />
       <div className="absolute -top-24 right-0 h-96 w-96 rounded-full bg-safety-500/10 blur-3xl" />
       <div className="container-page relative">
-        <Logo onDark />
+        <Logo onDark className="h-8 sm:h-12" />
         <p className="mt-12 text-xs font-semibold tracking-[0.2em] text-safety-400 uppercase">
           Something went wrong
         </p>

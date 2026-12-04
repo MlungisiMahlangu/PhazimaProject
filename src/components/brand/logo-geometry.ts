@@ -64,45 +64,6 @@ export const LOGO_FULL: LockupGeometry = {
   },
 };
 
-export const LOGO_COMPACT: LockupGeometry = {
-  viewBox: "0 0 560 180",
-  strokeWidth: 4.5,
-  line: { y: 98, x1: 10, x2: 440 },
-  leftDot: { x: 10, y: 98, r: 5 },
-  node: { x: 440, y: 98, r: 8 },
-  name: {
-    text: "PHAZIMA",
-    x: 24,
-    y: 86,
-    size: 78,
-    length: 340,
-    weight: 700,
-  },
-  subtitle: {
-    text: "ELECTRICAL PROJECTS",
-    x: 24,
-    y: 164,
-    size: 26,
-    length: 330,
-    weight: 600,
-  },
-  wires: [
-    { from: [440, 98], to: [420, 44], color: "phaseRed", dotRadius: 6 },
-    { from: [440, 98], to: [440, 36], color: "phaseYellow", dotRadius: 6 },
-    { from: [440, 98], to: [460, 46], color: "phaseBlue", dotRadius: 6 },
-  ],
-  earth: {
-    stemFromY: 106,
-    stemToY: 120,
-    bars: [
-      { y: 120, width: 54 },
-      { y: 130, width: 36 },
-      { y: 140, width: 18 },
-    ],
-    strokeWidth: 4,
-  },
-};
-
 /** Icon-only mark. Coordinates are drawn for a 64x64 artboard. */
 export const LOGO_MARK = {
   viewBox: "0 0 64 64",
