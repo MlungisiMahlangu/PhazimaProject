@@ -9,7 +9,7 @@ testimonials.
 
 - **Business:** 082 549 7550 · phazimaelectpro@vodamail.co.za
 - **Address:** 25D Outeniqua Avenue, Modder East, Springs, 1560
-- **Hours:** Mon–Sun 09:00–16:30
+- **Hours:** Mon–Fri, 09:00–16:30
 
 ## Stack
 
@@ -20,7 +20,7 @@ testimonials.
 | Styling   | Tailwind CSS v4 with tokenised theme, custom utilities     |
 | UI        | Radix Dialog/Accordion, lucide-react, Motion               |
 | Forms     | react-hook-form + zod, server-side re-validation           |
-| Email     | Resend (server-only, graceful 503 when unconfigured)       |
+| Email     | Resend — owner notification + visitor confirmation, sandbox-first |
 | Images    | Sharp pipeline → WebP + blur placeholders, `next/image`    |
 | Hosting   | Vercel (Analytics + Speed Insights)                        |
 
@@ -37,8 +37,8 @@ The site uses a navy and safety-yellow identity defined as Tailwind v4 theme tok
 
 Custom utilities include `.header-panel` (angled contact panel), `.hero-tag`,
 `.about-clip`, `.pylon-texture` and `.eyebrow` / `.eyebrow-light`. The sticky header
-condenses on scroll, the services menu is CSS-driven, and every quote CTA opens the global
-Radix dialog from `src/components/quote/`.
+condenses on scroll, and every quote CTA opens the global Radix dialog from
+`src/components/quote/`.
 
 ## Getting started
 
@@ -67,18 +67,43 @@ is fully functional.
 | `npm run typecheck` | TypeScript, no emit                                |
 | `npm run format`    | Prettier (Tailwind class sorting)                  |
 | `npm run images`    | Rebuild WebP images, blur data and icons           |
+| `npm run email:test`| Send both sample emails through the real pipeline  |
+| `npm run email:logo`| Regenerate `public/email/logo-mark.png`            |
 
 ## Environment variables
 
-| Variable               | Required | Purpose                                                    |
-| ---------------------- | -------- | ---------------------------------------------------------- |
-| `RESEND_API_KEY`       | For email | Resend API key                                             |
-| `CONTACT_TO_EMAIL`     | For email | Inbox that receives enquiries                              |
-| `CONTACT_FROM_EMAIL`   | For email | Verified Resend sender, e.g. `Phazima Website <web@domain>`|
-| `NEXT_PUBLIC_SITE_URL` | Yes      | Canonical origin, no trailing slash (used in metadata/SEO) |
-| `NEXT_PUBLIC_GSC_VERIFICATION` | No | Google Search Console verification token                 |
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `RESEND_API_KEY` | For email | Resend API key |
+| `CONTACT_FROM_EMAIL` | For email | Sender. Sandbox: `onboarding@resend.dev`. Live: an address on the verified domain |
+| `CONTACT_TO_EMAIL` | For email | Real business inbox (intended recipient in sandbox) |
+| `CONTACT_BCC_EMAIL` | No | Extra owner copy (comma-separated allowed) |
+| `CONTACT_REPLY_TO` | No | Reply-to for the visitor confirmation (defaults to `CONTACT_TO_EMAIL`) |
+| `EMAIL_SANDBOX` | Yes | `true` redirects **every** email to the sandbox inbox. Safe default |
+| `EMAIL_SANDBOX_RECIPIENT` | For sandbox | The only inbox that can receive before a domain is verified |
+| `SEND_CONFIRMATION_EMAIL` | No | `false` disables the visitor confirmation |
+| `NEXT_PUBLIC_SITE_URL` | Yes | Canonical origin, no trailing slash (metadata, sitemap, email links) |
+| `NEXT_PUBLIC_GSC_VERIFICATION` | No | Google Search Console verification token |
+| `UPSTASH_REDIS_REST_URL` / `_TOKEN` | No | Distributed rate limiting on serverless |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | No | Cloudflare Turnstile CAPTCHA (set both) |
 
-None of these are exposed to the browser except `NEXT_PUBLIC_SITE_URL`.
+Only `NEXT_PUBLIC_*` values are exposed to the browser.
+
+### Email delivery
+
+On a valid enquiry the API sends the **owner notification first** (the delivery of record)
+and then a **visitor confirmation**. The response includes a reference such as
+`PEP-20261204-K7X2` and whether the confirmation was sent. Failed confirmations never fail
+the submission; failed owner emails always do.
+
+- Sandbox mode addresses both emails to `EMAIL_SANDBOX_RECIPIENT`, prefixes subjects with
+  `[SANDBOX]` and adds a banner. It is **impossible** to email the client by accident.
+- Live mode refuses to start while `CONTACT_FROM_EMAIL` still uses `onboarding@resend.dev`.
+- Without a key in development, emails are written to `.email-previews/` and the preview
+  routes render them in the browser:
+  `/api/dev/email-preview?type=owner|confirmation` (404 in production).
+- Full step-by-step, phone test script, going-live checklist and troubleshooting:
+  **[docs/EMAIL_SETUP.md](docs/EMAIL_SETUP.md)**.
 
 ## Editing content
 
@@ -128,7 +153,9 @@ from the inline logo. Reference images by slug through `getImage()` in `src/lib/
 3. Add the environment variables above for the Production (and Preview) environment.
 4. Deploy. `NEXT_PUBLIC_SITE_URL` must match the live origin or canonical URLs and the
    sitemap will point at the wrong host.
-5. Verify the sending domain in Resend, then send a test enquiry.
+5. Leave `EMAIL_SANDBOX=true` for the first deployment and test from a phone (see
+   [docs/EMAIL_SETUP.md](docs/EMAIL_SETUP.md)). Verify the sending domain in Resend before
+   switching `EMAIL_SANDBOX=false`.
 
 ### Custom domain
 
@@ -147,8 +174,11 @@ from the inline logo. Reference images by slug through `getImage()` in `src/lib/
   Analytics/Speed Insights origins are explicitly allowed.
 - `sitemap.ts`, `robots.ts`, `manifest.ts` and a generated OG image are included.
 - Structured data covers the business, services, FAQs and breadcrumbs.
-- The enquiry endpoint validates with zod on the server, includes a honeypot field and a
-  basic in-memory rate limit. It never echoes unsanitised input into the email HTML.
+- The enquiry endpoint validates with zod on the server, includes a honeypot, a 3-second
+  time trap, an IP/email rate limit (Upstash when configured, in-memory fallback) and
+  optional Turnstile. It never echoes unsanitised input into email HTML and never logs
+  message bodies or addresses.
+- Preview deployments (`VERCEL_ENV !== "production"`) send `noindex, nofollow`.
 
 ## Notes
 
