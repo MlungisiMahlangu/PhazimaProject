@@ -1,17 +1,13 @@
 import { NextResponse } from "next/server";
-import { Resend } from "resend";
 import { contactSchema } from "@/lib/contact-schema";
-import { isRateLimited } from "@/lib/rate-limit";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { services } from "@/data/services";
+import { EmailConfigError, getEmailConfig } from "@/lib/env";
+import { generateReference } from "@/lib/email/shared";
+import { OwnerSendError, sendEnquiry } from "@/lib/email/send";
+import { verifyTurnstile } from "@/lib/email/turnstile";
 
-function escapeHtml(value: string) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
+const MIN_FILL_MS = 3000;
 
 export async function POST(request: Request) {
   const ip =
@@ -19,18 +15,21 @@ export async function POST(request: Request) {
     request.headers.get("x-real-ip") ??
     "unknown";
 
-  if (isRateLimited(ip)) {
-    return NextResponse.json(
-      { ok: false, reason: "rate_limited" },
-      { status: 429 },
-    );
-  }
-
   let payload: unknown;
   try {
     payload = await request.json();
   } catch {
     return NextResponse.json({ ok: false, reason: "invalid" }, { status: 400 });
+  }
+
+  // Honeypot: accept silently so bots do not learn the check.
+  if (
+    payload !== null &&
+    typeof payload === "object" &&
+    typeof (payload as Record<string, unknown>).website === "string" &&
+    ((payload as Record<string, unknown>).website as string).trim() !== ""
+  ) {
+    return NextResponse.json({ ok: true });
   }
 
   const parsed = contactSchema.safeParse(payload);
@@ -48,16 +47,40 @@ export async function POST(request: Request) {
 
   const data = parsed.data;
 
-  // Honeypot: accept silently so bots do not learn the check.
-  if (data.website) {
+  // Time trap: a genuine visitor cannot complete the form in under three seconds.
+  if (typeof data.startedAt === "number" && Date.now() - data.startedAt < MIN_FILL_MS) {
     return NextResponse.json({ ok: true });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL;
+  const limited = await checkRateLimit({ ip, email: data.email });
+  if (limited.limited) {
+    return NextResponse.json(
+      { ok: false, reason: "rate_limited" },
+      { status: 429 },
+    );
+  }
 
-  if (!apiKey || !to || !from) {
+  const turnstile = await verifyTurnstile(data.turnstileToken, ip);
+  if (!turnstile.ok) {
+    if (turnstile.reason === "misconfigured") {
+      console.error("[email] Turnstile secret is set but NEXT_PUBLIC_TURNSTILE_SITE_KEY is missing");
+      return NextResponse.json(
+        { ok: false, reason: "unconfigured" },
+        { status: 503 },
+      );
+    }
+    return NextResponse.json(
+      { ok: false, reason: "verification" },
+      { status: 400 },
+    );
+  }
+
+  let config;
+  try {
+    config = getEmailConfig();
+  } catch (error) {
+    const code = error instanceof EmailConfigError ? error.code : "invalid_env";
+    console.error("[email] configuration rejected", { code });
     return NextResponse.json(
       { ok: false, reason: "unconfigured" },
       { status: 503 },
@@ -65,61 +88,48 @@ export async function POST(request: Request) {
   }
 
   const service = services.find((item) => item.slug === data.service);
-  const serviceTitle = service?.title ?? data.service;
-
-  const rows: [string, string][] = [
-    ["Name", data.name],
-    ["Company", data.company || "—"],
-    ["Phone", data.phone],
-    ["Email", data.email],
-    ["Service", serviceTitle],
-    ["POPIA consent", data.consent ? "Given" : "Not given"],
-    ["Message", data.message],
-  ];
-
-  const html = `
-    <div style="font-family:Arial,sans-serif;color:#0a1b3d;line-height:1.6;max-width:640px">
-      <h1 style="font-size:20px;margin:0 0 4px">New website enquiry</h1>
-      <p style="color:#5b6a83;margin:0 0 20px">Received ${new Date().toLocaleString("en-ZA", { timeZone: "Africa/Johannesburg" })} (SAST)</p>
-      <table style="border-collapse:collapse;width:100%">
-        ${rows
-          .map(
-            ([label, value]) => `
-          <tr>
-            <td style="border-top:1px solid #e1e5ec;padding:10px 12px 10px 0;vertical-align:top;width:140px;font-weight:bold;font-size:13px">${escapeHtml(label)}</td>
-            <td style="border-top:1px solid #e1e5ec;padding:10px 0;font-size:14px">${escapeHtml(value).replaceAll("\n", "<br />")}</td>
-          </tr>`,
-          )
-          .join("")}
-      </table>
-    </div>
-  `;
-
-  const text = [
-    "New website enquiry",
-    "",
-    ...rows.map(([label, value]) => `${label}: ${value}`),
-    "",
-    `Received ${new Date().toISOString()}`,
-  ].join("\n");
+  const serviceTitle = service?.title ?? "General enquiry";
+  const reference = generateReference();
+  const submittedAt = new Date();
 
   try {
-    const resend = new Resend(apiKey);
-    const result = await resend.emails.send({
-      from,
-      to,
-      replyTo: data.email,
-      subject: `Website enquiry — ${serviceTitle}`,
-      html,
-      text,
+    const result = await sendEnquiry({
+      data,
+      serviceTitle,
+      source: data.source,
+      reference,
+      submittedAt,
+      config,
     });
 
-    if (result.error) {
-      return NextResponse.json({ ok: false, reason: "send_failed" }, { status: 502 });
+    return NextResponse.json({
+      ok: true,
+      reference: result.reference,
+      confirmationSent: result.confirmationSent,
+    });
+  } catch (error) {
+    if (error instanceof EmailConfigError) {
+      console.error("[email] configuration rejected", { code: error.code });
+      return NextResponse.json(
+        { ok: false, reason: "unconfigured" },
+        { status: 503 },
+      );
     }
 
-    return NextResponse.json({ ok: true });
-  } catch {
-    return NextResponse.json({ ok: false, reason: "send_failed" }, { status: 500 });
+    if (error instanceof OwnerSendError) {
+      return NextResponse.json(
+        { ok: false, reason: "send_failed" },
+        { status: 502 },
+      );
+    }
+
+    console.error("[email] unexpected failure", {
+      reference,
+      code: error instanceof Error ? error.name : "unknown",
+    });
+    return NextResponse.json(
+      { ok: false, reason: "send_failed" },
+      { status: 500 },
+    );
   }
 }

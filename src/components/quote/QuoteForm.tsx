@@ -1,10 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Loader2, MessageCircle, Phone, Send, CheckCircle2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { track } from "@vercel/analytics";
 import { contactSchema, type ContactFormValues } from "@/lib/contact-schema";
+import { TurnstileField } from "@/components/forms/TurnstileField";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
@@ -14,11 +17,27 @@ const fieldClass =
 const labelClass = "mb-1.5 block text-[0.78rem] font-semibold text-ink-700";
 const errorClass = "mt-1.5 text-[0.74rem] font-medium text-alert";
 
-type Props = { defaultService?: string };
+type Props = { defaultService?: string; source?: string };
 
-export function QuoteForm({ defaultService = "" }: Props) {
+export function QuoteForm({ defaultService = "", source = "quote-modal" }: Props) {
   const [status, setStatus] = useState<"idle" | "sent" | "error">("idle");
   const [errorReason, setErrorReason] = useState("");
+  const [result, setResult] = useState<{
+    reference?: string;
+    confirmationSent: boolean;
+    email: string;
+  } | null>(null);
+
+  const startedAtRef = useRef<HTMLInputElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (startedAtRef.current) startedAtRef.current.value = String(Date.now());
+  }, []);
+
+  useEffect(() => {
+    if (status === "sent") successRef.current?.focus();
+  }, [status]);
 
   const {
     register,
@@ -33,28 +52,51 @@ export function QuoteForm({ defaultService = "" }: Props) {
       email: "",
       service: defaultService,
       message: "",
-      consent: undefined,
+      consent: false,
       website: "",
     },
   });
 
-  const onSubmit = async (values: ContactFormValues) => {
+  const onSubmit = async (
+    values: ContactFormValues,
+    event?: React.BaseSyntheticEvent,
+  ) => {
     setErrorReason("");
+    const form = event?.target as HTMLFormElement | undefined;
+    const formData = form ? new FormData(form) : null;
+    const turnstileToken = formData?.get("cf-turnstile-response")?.toString() || undefined;
+    const startedAtValue = Number(formData?.get("startedAt") ?? 0);
+
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, source: "quote-modal" }),
+        body: JSON.stringify({
+          ...values,
+          source,
+          ...(Number.isFinite(startedAtValue) && startedAtValue > 0
+            ? { startedAt: startedAtValue }
+            : {}),
+          ...(turnstileToken ? { turnstileToken } : {}),
+        }),
       });
       const data = (await response.json().catch(() => ({}))) as {
         ok?: boolean;
         reason?: string;
+        reference?: string;
+        confirmationSent?: boolean;
       };
       if (!response.ok || !data.ok) {
         setErrorReason(data.reason ?? "send_failed");
         setStatus("error");
         return;
       }
+      track("enquiry_submitted", { source, service: values.service });
+      setResult({
+        reference: data.reference,
+        confirmationSent: Boolean(data.confirmationSent),
+        email: values.email,
+      });
       setStatus("sent");
     } catch {
       setErrorReason("network");
@@ -64,17 +106,36 @@ export function QuoteForm({ defaultService = "" }: Props) {
 
   if (status === "sent") {
     return (
-      <div className="flex flex-1 flex-col justify-center py-10 text-center">
+      <div
+        ref={successRef}
+        tabIndex={-1}
+        role="status"
+        aria-live="polite"
+        className="flex flex-1 flex-col justify-center py-10 text-center outline-none"
+      >
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-safety-500/15 text-safety-700">
           <CheckCircle2 className="h-7 w-7" aria-hidden />
         </span>
         <h3 className="mt-5 font-display text-xl font-semibold text-ink-900">
           Request received.
         </h3>
+        {result?.reference ? (
+          <p className="mt-2 text-[0.82rem] text-ink-600">
+            Your reference is{" "}
+            <strong className="font-semibold text-ink-900">{result.reference}</strong>.
+          </p>
+        ) : null}
         <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink-500">
           Thank you. We will come back to you during business hours ({site.hoursSummary}).
           If it is urgent, call or WhatsApp us directly.
         </p>
+        {result?.confirmationSent ? (
+          <p className="mx-auto mt-2 max-w-sm text-[0.82rem] leading-relaxed text-ink-500">
+            We&rsquo;ve also sent a confirmation to{" "}
+            <strong className="font-semibold text-ink-900">{result.email}</strong>. If you
+            don&rsquo;t see it, check your spam or junk folder.
+          </p>
+        ) : null}
         <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
           <a
             href={site.phone.href}
@@ -98,23 +159,31 @@ export function QuoteForm({ defaultService = "" }: Props) {
   }
 
   const rateLimited = errorReason === "rate_limited";
+  const verificationFailed = errorReason === "verification";
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-1 flex-col">
+      <input ref={startedAtRef} type="hidden" name="startedAt" defaultValue="" />
       {status === "error" ? (
         <div
           role="alert"
           className="mb-4 rounded-xl border border-alert/25 bg-alert/5 p-3.5 text-[0.8rem] leading-relaxed text-ink-700"
         >
           <p className="font-semibold text-alert">
-            {rateLimited ? "Too many requests from this connection." : "That did not send."}
+            {rateLimited
+              ? "Too many requests from this connection."
+              : verificationFailed
+                ? "Please complete the verification check."
+                : "That did not send."}
           </p>
           <p className="mt-1">
-            {errorReason === "unconfigured"
-              ? "Please call, WhatsApp or email us directly and we will assist."
-              : rateLimited
-                ? "Please wait a few minutes and try again, or contact us directly."
-                : "Please try again, or use the call, WhatsApp or email options below."}
+            {verificationFailed
+              ? "Reload the page and try again, or call, WhatsApp or email us directly."
+              : errorReason === "unconfigured"
+                ? "Please call, WhatsApp or email us directly and we will assist."
+                : rateLimited
+                  ? "Please wait a few minutes and try again, or contact us directly."
+                  : "Please try again, or use the call, WhatsApp or email options below."}
           </p>
         </div>
       ) : null}
@@ -241,6 +310,32 @@ export function QuoteForm({ defaultService = "" }: Props) {
         </div>
       </div>
 
+      <div className="mt-5">
+        <label className="flex items-start gap-3 text-[0.8rem] leading-relaxed text-ink-600">
+          <input
+            type="checkbox"
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-mist-300 accent-safety-500"
+            {...register("consent")}
+          />
+          <span>
+            I consent to Phazima Electrical Projects cc using these details to respond to
+            this enquiry, as described in the{" "}
+            <Link
+              href="/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-ink-900 underline decoration-safety-500 decoration-2 underline-offset-2 hover:text-safety-700"
+            >
+              privacy policy
+            </Link>
+            .
+          </span>
+        </label>
+        {errors.consent ? <p className={errorClass}>{errors.consent.message}</p> : null}
+      </div>
+
+      <TurnstileField />
+
       <button
         type="submit"
         disabled={isSubmitting}
@@ -268,6 +363,18 @@ export function QuoteForm({ defaultService = "" }: Props) {
         >
           WhatsApp
         </a>
+      </p>
+
+      <p className="mt-2 text-center text-[0.7rem] leading-relaxed text-ink-500">
+        We use your details only to respond to your enquiry.{" "}
+        <Link
+          href="/privacy-policy"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-ink-900 underline decoration-safety-500 decoration-2 underline-offset-2 hover:text-safety-700"
+        >
+          Privacy Policy
+        </Link>
       </p>
     </form>
   );

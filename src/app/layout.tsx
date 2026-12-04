@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { QuoteProvider } from "@/components/quote/QuoteProvider";
+import { InteractionTracking } from "@/components/analytics/InteractionTracking";
 import { site } from "@/data/site";
 import { localBusinessJsonLd } from "@/lib/structured-data";
 import "./globals.css";
@@ -30,6 +31,9 @@ const playfair = Playfair_Display({
   display: "swap",
   weight: ["700", "800"],
 });
+
+const isPreviewDeployment =
+  Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== "production";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -72,11 +76,13 @@ export const metadata: Metadata = {
     description:
       "Industrial and commercial electrical contracting in Springs, Gauteng. Registered with the ECA.",
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
+  robots: isPreviewDeployment
+    ? { index: false, follow: false }
+    : {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, "max-image-preview": "large" },
+      },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -109,6 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <QuoteProvider>
+          <InteractionTracking />
           <Header />
           <main id="main">{children}</main>
           <Footer />
