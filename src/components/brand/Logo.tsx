@@ -1,45 +1,47 @@
 import Link from "next/link";
+import { LogoCompact, LogoFull } from "@/components/brand/LogoLockup";
 import { LogoMark } from "@/components/brand/LogoMark";
 import { cn } from "@/lib/utils";
 
 type LogoProps = {
   onDark?: boolean;
   className?: string;
-  markClassName?: string;
   href?: string;
+  /** `auto` = full lockup from 640px up, compact below. */
+  variant?: "auto" | "full" | "compact" | "mark";
 };
 
-export function Logo({ onDark = false, className, markClassName, href = "/" }: LogoProps) {
+const accessibleName = "Phazima Electrical Projects, home";
+
+export function Logo({ onDark = false, className, href = "/", variant = "auto" }: LogoProps) {
+  const content = (() => {
+    if (variant === "mark") {
+      return <LogoMark onDark={onDark} className="h-full w-auto" />;
+    }
+    if (variant === "compact") {
+      return <LogoCompact onDark={onDark} drawIn className="h-full w-auto" />;
+    }
+    if (variant === "full") {
+      return <LogoFull onDark={onDark} drawIn className="h-full w-auto" />;
+    }
+    return (
+      <>
+        <LogoFull onDark={onDark} drawIn className="hidden h-full w-auto sm:block" />
+        <LogoCompact onDark={onDark} drawIn className="block h-full w-auto sm:hidden" />
+      </>
+    );
+  })();
+
+  const classes = cn("inline-flex h-12 items-center", className);
+
+  if (!href) {
+    return <span className={classes}>{content}</span>;
+  }
+
   return (
-    <Link
-      href={href}
-      className={cn("group inline-flex items-center gap-2.5 min-[400px]:gap-3", className)}
-    >
-      <LogoMark
-        onDark={onDark}
-        className={cn(
-          "h-10 w-10 transition-transform duration-300 group-hover:scale-105",
-          markClassName,
-        )}
-      />
-      <span className="flex flex-col">
-        <span
-          className={cn(
-            "font-wordmark text-[1.3rem] leading-none font-extrabold tracking-[0.07em] min-[400px]:text-[1.45rem]",
-            onDark ? "text-[#f2556a]" : "text-phase-red",
-          )}
-        >
-          PHAZIMA
-        </span>
-        <span
-          className={cn(
-            "mt-[5px] text-[0.5rem] leading-none font-semibold tracking-[0.3em] uppercase max-[359px]:hidden min-[400px]:text-[0.55rem]",
-            onDark ? "text-white/65" : "text-ink-500",
-          )}
-        >
-          Electrical Projects
-        </span>
-      </span>
+    <Link href={href} className={classes}>
+      {content}
+      <span className="sr-only">{accessibleName}</span>
     </Link>
   );
 }

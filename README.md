@@ -68,7 +68,16 @@ is fully functional.
 | `npm run format`    | Prettier (Tailwind class sorting)                  |
 | `npm run images`    | Rebuild WebP images, blur data and icons           |
 | `npm run email:test`| Send both sample emails through the real pipeline  |
-| `npm run email:logo`| Regenerate `public/email/logo-mark.png`            |
+| `npm run brand`     | Rebuild the logo lockups, favicons and brand exports |
+
+## Brand assets
+
+The logo is a vector recreation of the client business card: the name sits on the
+busbar line, three phase conductors fan from the node and the earth symbol is brown.
+Run `npm run brand` after changing `src/components/brand/logo-geometry.ts` or the
+colours in `logo-colors.ts`; it rebuilds the favicons, PWA icons, OG lockup and the
+static exports in `public/brand/`. See `docs/BRAND.md`. If the client supplies
+original vector artwork, the lockup components can be swapped for it.
 
 ## Environment variables
 
@@ -143,7 +152,8 @@ image under `_source/picss2/pics2/`. To refresh the site imagery:
 
 The script writes optimised WebP files to `public/images/`, regenerates
 `src/data/image-manifest.json` (dimensions + blur placeholder) and rebuilds the favicons
-from the inline logo. Reference images by slug through `getImage()` in `src/lib/images.ts`.
+and writes the image manifest. Icons and logo exports are rebuilt separately with
+`npm run brand`. Reference images by slug through `getImage()` in `src/lib/images.ts`.
 
 ## Deployment (Vercel)
 

@@ -79,7 +79,7 @@ export function renderConfirmationEmail(data: ConfirmationEmailData): RenderedCo
   const html = renderEmailShell({
     title: "We've received your enquiry",
     preheader: `Your enquiry reference is ${data.reference}.`,
-    logoSrc: publicSite ? `${data.siteUrl}/email/logo-mark.png` : "",
+    logoSrc: publicSite ? `${data.siteUrl}/brand/logo-full-on-dark.png` : "",
     bannerHtml: data.sandbox?.enabled
       ? sandboxBanner(data.sandbox.intendedRecipient)
       : "",

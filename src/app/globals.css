@@ -34,6 +34,17 @@
   --color-phase-yellow: #f5c518;
   --color-phase-blue: #2f5bea;
 
+  /*
+   * Logo tokens. Mirror of `src/components/brand/logo-colors.ts`; the earth is
+   * deliberately brown. `--logo-earth-brown` is the one-line tweak.
+   */
+  --logo-name: #d7263d;
+  --logo-line: #111111;
+  --logo-earth-brown: #6b4226;
+  --logo-phase-red: #d7263d;
+  --logo-phase-yellow: #f5c518;
+  --logo-phase-blue: #2f5bea;
+
   --shadow-soft: 0 16px 40px -22px rgb(6 19 43 / 0.28);
   --shadow-lift: 0 26px 60px -28px rgb(6 19 43 / 0.38);
 
@@ -183,6 +194,42 @@
       animation: none;
       opacity: 1;
       transform: none;
+    }
+  }
+
+  /* Logo line draws in on first paint; pure CSS, no layout impact. */
+  .logo-draw-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: logo-draw 0.6s ease-out forwards;
+  }
+
+  .logo-draw-dot {
+    opacity: 0;
+    animation: logo-dot 0.35s ease-out 0.32s forwards;
+  }
+
+  @keyframes logo-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes logo-dot {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-draw-line {
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+
+    .logo-draw-dot {
+      opacity: 1;
+      animation: none;
     }
   }
 

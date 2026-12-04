@@ -169,21 +169,13 @@ export function renderEmailShell({
         <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border-radius:10px;border:1px solid ${EMAIL_COLORS.border};font-family:Arial,Helvetica,sans-serif;">
           <tr>
             <td bgcolor="${EMAIL_COLORS.navy}" style="background-color:${EMAIL_COLORS.navy};padding:22px 24px;">
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  <td width="44" valign="middle">
-                    ${
-                      logoSrc
-                        ? `<img src="${escapeHtml(logoSrc)}" width="44" height="44" alt="Phazima Electrical Projects logo" style="display:block;width:44px;height:44px;border:0;outline:none;text-decoration:none;">`
-                        : ""
-                    }
-                  </td>
-                  <td valign="middle" style="padding-left:12px;font-family:Georgia,'Times New Roman',serif;">
-                    <div style="font-size:20px;line-height:1.1;font-weight:bold;letter-spacing:2px;color:#ffffff;">PHAZIMA</div>
-                    <div style="padding-top:5px;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:1.2;letter-spacing:2.4px;color:rgba(255,255,255,0.66);text-transform:uppercase;">Electrical Projects cc</div>
-                  </td>
-                </tr>
-              </table>
+              ${
+                logoSrc
+                  ? `<img src="${escapeHtml(logoSrc)}" width="384" height="48" alt="Phazima Electrical Projects" style="display:block;width:384px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;">
+                     <div style="padding-top:7px;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:1.2;letter-spacing:2.4px;color:rgba(255,255,255,0.62);text-transform:uppercase;">Phazima Electrical Projects</div>`
+                  : `<div style="font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:1.1;font-weight:bold;letter-spacing:2px;color:#ffffff;">PHAZIMA</div>
+                     <div style="padding-top:5px;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:1.2;letter-spacing:2.4px;color:rgba(255,255,255,0.66);text-transform:uppercase;">Electrical Projects cc</div>`
+              }
             </td>
           </tr>
           <tr><td bgcolor="${EMAIL_COLORS.yellow}" style="background-color:${EMAIL_COLORS.yellow};height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>

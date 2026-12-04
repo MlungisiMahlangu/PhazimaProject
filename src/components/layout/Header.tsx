@@ -42,7 +42,12 @@ export function Header() {
             "xl:pr-[21rem]",
           )}
         >
-          <Logo markClassName={scrolled ? "h-9 w-9" : "h-10 w-10"} />
+          <Logo
+            className={cn(
+              "transition-[height] duration-300",
+              scrolled ? "h-10" : "h-11 sm:h-12",
+            )}
+          />
 
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
             {nav.map((item) => (
@@ -98,7 +103,7 @@ export function Header() {
                 <Dialog.Content className="menu-panel fixed inset-y-0 right-0 z-[70] flex w-full max-w-sm flex-col overflow-y-auto bg-ink-900 p-6 text-white shadow-2xl">
                   <Dialog.Title className="sr-only">Site menu</Dialog.Title>
                   <div className="flex items-center justify-between">
-                    <Logo onDark />
+                    <Logo onDark className="h-10" />
                     <Dialog.Close asChild>
                       <button
                         type="button"

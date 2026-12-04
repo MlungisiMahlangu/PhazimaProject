@@ -19,7 +19,7 @@ export function Footer() {
       <div className="container-page py-14 lg:py-16">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo onDark />
+            <Logo onDark className="h-9 xl:h-10" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
               Industrial and commercial electrical contracting from Springs, Gauteng.
               Installations, switchboards, standby power, solar and certification — carried

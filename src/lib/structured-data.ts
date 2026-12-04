@@ -9,6 +9,8 @@ export function localBusinessJsonLd() {
     name: site.name,
     alternateName: site.shortName,
     url: site.url,
+    logo: `${site.url}/brand/logo-full.png`,
+    image: `${site.url}/brand/logo-full.png`,
     telephone: site.phone.international,
     email: site.email,
     description:

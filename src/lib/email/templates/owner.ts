@@ -90,7 +90,7 @@ export function renderOwnerEmail(data: OwnerEmailData): RenderedEmail {
   const html = renderEmailShell({
     title: `New enquiry ${data.reference}`,
     preheader: `${data.name} — ${serviceTitle} (${data.reference})`,
-    logoSrc: isPublicSiteUrl(data.siteUrl) ? `${data.siteUrl}/email/logo-mark.png` : "",
+    logoSrc: isPublicSiteUrl(data.siteUrl) ? `${data.siteUrl}/brand/logo-full-on-dark.png` : "",
     bannerHtml: data.sandbox?.enabled
       ? sandboxBanner(data.sandbox.intendedRecipient)
       : "",
