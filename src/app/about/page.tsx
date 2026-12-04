@@ -135,7 +135,6 @@ export default function AboutPage() {
             </div>
             {SHOW_REGISTRATIONS ? (
               <div className="mt-4 rounded-2xl border border-mist-200 bg-mist-50 p-5">
-                {/* TODO: Add a downloadable registration certificate once the client supplies scans. */}
                 <p className="flex items-start gap-3 text-sm leading-relaxed text-ink-600">
                   <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-safety-700" aria-hidden />
                   {REGISTRATION_LINE}.

@@ -110,27 +110,23 @@ export default async function ContactPage({
                 </div>
 
                 <dl className="mt-6 space-y-4 border-t border-white/10 pt-5 text-sm">
-                  <div className="flex gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-safety-400" aria-hidden />
-                    <div>
-                      <dt className="text-xs font-semibold tracking-[0.12em] text-white/40 uppercase">
-                        Address
-                      </dt>
-                      <dd className="mt-1 text-white/75">
-                        {site.address.line1}, {site.address.line2}
-                        <br />
-                        {site.address.city}, {site.address.postalCode}
-                      </dd>
-                    </div>
+                  <div>
+                    <dt className="flex items-center gap-2 text-xs font-semibold tracking-[0.12em] text-white/60 uppercase">
+                      <MapPin className="h-4 w-4 shrink-0 text-safety-400" aria-hidden />
+                      Address
+                    </dt>
+                    <dd className="mt-1 pl-6 text-white/75">
+                      {site.address.line1}, {site.address.line2}
+                      <br />
+                      {site.address.city}, {site.address.postalCode}
+                    </dd>
                   </div>
-                  <div className="flex gap-3">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-safety-400" aria-hidden />
-                    <div>
-                      <dt className="text-xs font-semibold tracking-[0.12em] text-white/40 uppercase">
-                        Business hours
-                      </dt>
-                      <dd className="mt-1 text-white/75">Mon–Sun 09:00–16:30</dd>
-                    </div>
+                  <div>
+                    <dt className="flex items-center gap-2 text-xs font-semibold tracking-[0.12em] text-white/60 uppercase">
+                      <Clock className="h-4 w-4 shrink-0 text-safety-400" aria-hidden />
+                      Business hours
+                    </dt>
+                    <dd className="mt-1 pl-6 text-white/75">{site.hoursSummary}</dd>
                   </div>
                 </dl>
               </div>

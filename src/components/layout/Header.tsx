@@ -152,7 +152,7 @@ export function Header() {
                     </p>
                   </div>
 
-                  <p className="mt-auto pt-8 text-xs leading-relaxed text-white/45">
+                  <p className="mt-auto pt-8 text-xs leading-relaxed text-white/60">
                     {site.address.line1}, {site.address.line2}, {site.address.city},{" "}
                     {site.address.postalCode}
                   </p>

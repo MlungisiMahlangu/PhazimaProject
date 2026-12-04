@@ -95,7 +95,12 @@ export default async function ServiceDetailPage({ params }: Props) {
         ]}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <QuoteButton service={service.slug} variant="primary" size="lg">
+          <QuoteButton
+            service={service.slug}
+            source={`service-page:${service.slug}`}
+            variant="primary"
+            size="lg"
+          >
             Request a Quote
             <ArrowRight className="h-4 w-4" aria-hidden />
           </QuoteButton>
@@ -155,6 +160,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 </p>
                 <QuoteButton
                   service={service.slug}
+                  source={`service-page:${service.slug}`}
                   variant="primary"
                   className="mt-6 w-full"
                 >
@@ -178,8 +184,8 @@ export default async function ServiceDetailPage({ params }: Props) {
                     WhatsApp us
                   </a>
                 </div>
-                <p className="mt-5 border-t border-white/10 pt-4 text-xs text-white/45">
-                  {site.hoursSummary} · Open every day
+                <p className="mt-5 border-t border-white/10 pt-4 text-xs text-white/60">
+                  {site.hoursSummary}
                 </p>
               </div>
             </div>

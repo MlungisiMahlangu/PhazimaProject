@@ -58,7 +58,7 @@ export function MiniContact() {
                 Hours
               </p>
               <p className="mt-2 text-sm leading-relaxed text-ink-700">
-                Mon–Sun 09:00–16:30
+                {site.hoursSummary}
               </p>
             </div>
             <div>

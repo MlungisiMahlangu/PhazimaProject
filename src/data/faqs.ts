@@ -31,6 +31,6 @@ export const contactFaqs: Faq[] = [
   },
   {
     q: "What are your business hours?",
-    a: "We are available Monday to Sunday, 09:00–16:30. For urgent site issues, call or WhatsApp and we will respond as soon as possible.",
+    a: "We are available Monday to Friday, 09:00–16:30. For urgent site issues, call or WhatsApp and we will respond as soon as possible.",
   },
 ];

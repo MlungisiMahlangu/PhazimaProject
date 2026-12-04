@@ -13,7 +13,6 @@ export function Logo({ onDark = false, className, markClassName, href = "/" }: L
   return (
     <Link
       href={href}
-      aria-label="Phazima Electrical Projects — home"
       className={cn("group inline-flex items-center gap-2.5 min-[400px]:gap-3", className)}
     >
       <LogoMark

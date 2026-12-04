@@ -18,6 +18,8 @@ export function ProjectGallery() {
 
   const filtered = useMemo(() => getProjectsByCategory(category), [category]);
   const active = index === null ? null : filtered[index];
+  const previous = index === null ? null : filtered[(index - 1 + filtered.length) % filtered.length];
+  const next = index === null ? null : filtered[(index + 1) % filtered.length];
 
   const move = (direction: 1 | -1) => {
     setIndex((current) => {
@@ -114,6 +116,13 @@ export function ProjectGallery() {
             <Dialog.Description className="sr-only">
               {active?.caption ?? "Project photograph"}
             </Dialog.Description>
+
+            {previous && previous.id !== active?.id ? (
+              <link rel="preload" as="image" href={previous.image.src} />
+            ) : null}
+            {next && next.id !== active?.id ? (
+              <link rel="preload" as="image" href={next.image.src} />
+            ) : null}
 
             <div className="flex items-center justify-between px-4 py-4 text-white sm:px-6">
               <span className="text-xs font-semibold tracking-[0.16em] text-white/50">

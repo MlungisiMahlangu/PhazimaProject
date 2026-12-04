@@ -49,7 +49,7 @@ export function AboutBand() {
 
           <div className="mt-7">
             <ButtonLink href="/about" variant="primary">
-              Learn More
+              About Phazima
             </ButtonLink>
           </div>
 

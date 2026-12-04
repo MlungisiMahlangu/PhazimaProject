@@ -13,8 +13,8 @@ export function LogoMark({ className, onDark = false }: LogoMarkProps) {
   return (
     <svg
       viewBox="0 0 64 64"
-      role="img"
-      aria-label="Phazima Electrical Projects logo mark"
+      aria-hidden="true"
+      focusable="false"
       className={cn("shrink-0", className)}
       fill="none"
     >

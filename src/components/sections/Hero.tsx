@@ -22,6 +22,7 @@ export function Hero() {
         alt="High-voltage electrical substation at sunset in Gauteng"
         fill
         preload
+        fetchPriority="high"
         quality={90}
         sizes="100vw"
         placeholder="blur"

@@ -41,7 +41,7 @@ export const site = {
     full: "25D Outeniqua Avenue, Modder East, Springs, 1560, Gauteng, South Africa",
     short: "Springs, Gauteng",
   },
-  hoursSummary: "Mon–Sun, 09:00–16:30",
+  hoursSummary: "Mon–Fri, 09:00–16:30",
   serviceArea:
     "Based in Springs, serving the East Rand and greater Gauteng. Larger projects considered further afield.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://phazima.co.za",

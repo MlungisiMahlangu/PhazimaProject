@@ -39,14 +39,14 @@ export function ProcessTimeline() {
             <ol className="relative space-y-9 border-l border-mist-200 pl-10 md:pl-12">
               {processSteps.map((step, index) => {
                 return (
-                  <Reveal key={step.title} delay={Math.min(index * 0.05, 0.25)}>
-                    <li className="relative">
-                      <span
-                        className="absolute top-1 -left-[3.15rem] flex h-6 w-6 items-center justify-center rounded-full border-2 border-safety-500 bg-white md:-left-[3.65rem]"
-                        aria-hidden
-                      >
-                        <span className="h-2 w-2 rounded-full bg-safety-500" />
-                      </span>
+                  <li key={step.title} className="relative">
+                    <span
+                      className="absolute top-1 -left-[3.15rem] flex h-6 w-6 items-center justify-center rounded-full border-2 border-safety-500 bg-white md:-left-[3.65rem]"
+                      aria-hidden
+                    >
+                      <span className="h-2 w-2 rounded-full bg-safety-500" />
+                    </span>
+                    <Reveal delay={Math.min(index * 0.05, 0.25)}>
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                         <span className="font-display text-xs font-semibold tracking-[0.18em] text-safety-700">
                           STEP 0{index + 1}
@@ -58,8 +58,8 @@ export function ProcessTimeline() {
                       <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-500">
                         {step.description}
                       </p>
-                    </li>
-                  </Reveal>
+                    </Reveal>
+                  </li>
                 );
               })}
             </ol>
