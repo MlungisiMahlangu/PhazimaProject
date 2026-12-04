@@ -44,7 +44,7 @@ export function renderConfirmationEmail(data: ConfirmationEmailData): RenderedCo
   const contentHtml = `
     <h1 style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:1.3;color:${EMAIL_COLORS.navy};">Hi ${escapeHtml(first)},</h1>
     <p style="margin:0 0 14px;font-size:15px;line-height:1.65;color:${EMAIL_COLORS.text};">Thank you for contacting Phazima Electrical Projects.</p>
-    <p style="margin:0 0 20px;font-size:15px;line-height:1.65;color:${EMAIL_COLORS.text};">We&rsquo;ve received your enquiry about <strong>${escapeHtml(serviceTitle)}</strong> and one of our team will get back to you during business hours (${escapeHtml(site.hoursSummary)}).</p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.65;color:${EMAIL_COLORS.text};">We&rsquo;ve received your enquiry about <strong>${escapeHtml(serviceTitle)}</strong> and one of our team will get back to you as soon as possible.</p>
 
     <div style="background-color:${EMAIL_COLORS.grey};border:1px solid ${EMAIL_COLORS.border};border-radius:8px;padding:6px 16px;margin:0 0 22px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -92,7 +92,7 @@ export function renderConfirmationEmail(data: ConfirmationEmailData): RenderedCo
     "",
     "Thank you for contacting Phazima Electrical Projects.",
     "",
-    `We've received your enquiry about ${serviceTitle} and one of our team will get back to you during business hours (${site.hoursSummary}).`,
+    `We've received your enquiry about ${serviceTitle} and one of our team will get back to you as soon as possible.`,
     "",
     `Reference: ${data.reference}`,
     `Service: ${serviceTitle}`,

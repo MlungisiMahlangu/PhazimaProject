@@ -52,7 +52,7 @@ export default async function ContactPage({
       <PageHero
         eyebrow="Contact Us"
         title="Tell us what the site needs."
-        description="Send the detail through, call, or WhatsApp. We will come back to you during business hours with the next practical step."
+        description="Send the detail through, call, or WhatsApp. We will come back to you as soon as possible with the next practical step."
         imageId="substation-sunset-hero"
         imageAlt="Electrical substation at sunset"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}

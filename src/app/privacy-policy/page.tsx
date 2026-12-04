@@ -107,19 +107,6 @@ export default function PrivacyPolicyPage() {
               request to the contact details above and we will respond within a reasonable
               time.
             </p>
-            <p className="mt-3">
-              If you are not satisfied with our response, you may complain to the Information
-              Regulator (South Africa) at{" "}
-              <a
-                href="https://inforegulator.org.za"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-safety-700"
-              >
-                inforegulator.org.za
-              </a>
-              .
-            </p>
 
             <h2 className="mt-10 font-display text-xl font-semibold text-ink-900">
               Security

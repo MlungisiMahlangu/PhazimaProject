@@ -126,8 +126,8 @@ export function QuoteForm({ defaultService = "", source = "quote-modal" }: Props
           </p>
         ) : null}
         <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink-500">
-          Thank you. We will come back to you during business hours ({site.hoursSummary}).
-          If it is urgent, call or WhatsApp us directly.
+          Thank you. We will come back to you as soon as possible. If it is urgent, call or
+          WhatsApp us directly.
         </p>
         {result?.confirmationSent ? (
           <p className="mx-auto mt-2 max-w-sm text-[0.82rem] leading-relaxed text-ink-500">

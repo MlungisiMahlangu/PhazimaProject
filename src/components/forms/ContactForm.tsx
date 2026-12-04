@@ -158,8 +158,8 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
           </p>
         ) : null}
         <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-500">
-          Thank you. Your enquiry has been sent through and we will respond during business
-          hours ({site.hoursSummary}). If it is urgent, call or WhatsApp us directly.
+          Thank you. Your enquiry has been sent through and we will respond as soon as
+          possible. If it is urgent, call or WhatsApp us directly.
         </p>
         {result?.confirmationSent ? (
           <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-500">

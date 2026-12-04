@@ -43,8 +43,8 @@ export function AboutBand() {
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/65">
             {site.name} handles industrial and commercial projects from first assessment through
-            installation, testing and handover. Based in Springs and working across Gauteng, we
-            keep sites safe, compliant and running.
+            installation, testing and handover. Based in Springs and working across South
+            Africa, we keep sites safe, compliant and running.
           </p>
 
           <div className="mt-7">
